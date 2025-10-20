@@ -48,13 +48,14 @@ A custom multi-tenant website platform for Akkedis Digital, a marketing agency s
 
 ### Completed Features
 - ✅ Main Akkedis Digital landing page with hero section
-- ✅ Services section showcasing all 6 services:
+- ✅ Services section showcasing all 7 services:
   - Custom Website Development
   - Calendar of Events System
   - Digital Asset Management
   - Digital Marketing Solutions
   - Branding & Graphic Design
   - Promotional Products
+  - Content Marketing Materials (class catalogs, brochures, flyers, course schedules)
 - ✅ Pricing page with package-based tiers (Starter, Professional, Enterprise)
 - ✅ Template selection interface (prototype)
 - ✅ Dashboard interface (prototype)

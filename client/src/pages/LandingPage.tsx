@@ -12,6 +12,7 @@ import webDevImage from "@assets/generated_images/Web_development_workspace_scen
 import damImage from "@assets/generated_images/Digital_asset_management_interface_87fd4839.png";
 import calendarImage from "@assets/generated_images/Educational_calendar_interface_display_1319eea9.png";
 import promoImage from "@assets/generated_images/Promotional_products_display_showcase_70451849.png";
+import contentMarketingImage from "@assets/generated_images/Content_marketing_materials_catalog_435c070c.png";
 import student1 from "@assets/generated_images/Student_success_portrait_one_0d18365e.png";
 import student2 from "@assets/generated_images/Student_success_portrait_two_2dcb9f38.png";
 
@@ -78,6 +79,12 @@ export default function LandingPage() {
               description="Custom branded merchandise, print materials, and promotional items to enhance your institution's visibility."
               image={promoImage}
               onClick={() => console.log("Promotional Products clicked")}
+            />
+            <ServiceCard
+              title="Content Marketing Materials"
+              description="Professional class catalogs, course schedules, school brochures, and flyers that showcase your programs and engage prospective students."
+              image={contentMarketingImage}
+              onClick={() => console.log("Content Marketing clicked")}
             />
           </div>
         </div>

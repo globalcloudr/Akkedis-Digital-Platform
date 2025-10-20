@@ -2,8 +2,8 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
-import { sites, events, successStories } from "@shared/schema";
-import { eq, and, desc } from "drizzle-orm";
+import { sites, events, successStories, featuredPrograms, announcements, contentSections } from "@shared/schema";
+import { eq, and, desc, asc } from "drizzle-orm";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all active sites for showcase
@@ -72,6 +72,58 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching success stories:", error);
       res.status(500).json({ error: "Failed to fetch success stories" });
+    }
+  });
+
+  // Get featured programs for a site
+  app.get("/api/sites/:id/featured-programs", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const programs = await db
+        .select()
+        .from(featuredPrograms)
+        .where(and(eq(featuredPrograms.siteId, id), eq(featuredPrograms.published, true)))
+        .orderBy(asc(featuredPrograms.displayOrder));
+
+      res.json(programs);
+    } catch (error) {
+      console.error("Error fetching featured programs:", error);
+      res.status(500).json({ error: "Failed to fetch featured programs" });
+    }
+  });
+
+  // Get announcements for a site
+  app.get("/api/sites/:id/announcements", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const siteAnnouncements = await db
+        .select()
+        .from(announcements)
+        .where(and(eq(announcements.siteId, id), eq(announcements.published, true)))
+        .orderBy(desc(announcements.createdAt))
+        .limit(3);
+
+      res.json(siteAnnouncements);
+    } catch (error) {
+      console.error("Error fetching announcements:", error);
+      res.status(500).json({ error: "Failed to fetch announcements" });
+    }
+  });
+
+  // Get content sections for a site
+  app.get("/api/sites/:id/content-sections", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const sections = await db
+        .select()
+        .from(contentSections)
+        .where(and(eq(contentSections.siteId, id), eq(contentSections.published, true)))
+        .orderBy(asc(contentSections.displayOrder));
+
+      res.json(sections);
+    } catch (error) {
+      console.error("Error fetching content sections:", error);
+      res.status(500).json({ error: "Failed to fetch content sections" });
     }
   });
 

@@ -14,6 +14,8 @@ export const sites = pgTable("sites", {
   secondaryColor: text("secondary_color"),
   tagline: text("tagline"),
   description: text("description"),
+  missionHeadline: text("mission_headline"),
+  missionStatement: text("mission_statement"),
   navigation: text("navigation"), // JSON string of navigation menu items
   active: boolean("active").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -114,3 +116,71 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+// Featured programs/services for client sites
+export const featuredPrograms = pgTable("featured_programs", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  siteId: varchar("site_id").notNull().references(() => sites.id),
+  title: text("title").notNull(),
+  description: text("description"),
+  icon: text("icon"), // lucide icon name
+  link: text("link"),
+  displayOrder: integer("display_order").default(0).notNull(),
+  published: boolean("published").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertFeaturedProgramSchema = createInsertSchema(featuredPrograms).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertFeaturedProgram = z.infer<typeof insertFeaturedProgramSchema>;
+export type FeaturedProgram = typeof featuredPrograms.$inferSelect;
+
+// Important announcements for client sites
+export const announcements = pgTable("announcements", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  siteId: varchar("site_id").notNull().references(() => sites.id),
+  title: text("title").notNull(),
+  content: text("content").notNull(),
+  link: text("link"),
+  linkText: text("link_text"),
+  published: boolean("published").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertAnnouncementSchema = createInsertSchema(announcements).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertAnnouncement = z.infer<typeof insertAnnouncementSchema>;
+export type Announcement = typeof announcements.$inferSelect;
+
+// Content sections with images for client sites
+export const contentSections = pgTable("content_sections", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  siteId: varchar("site_id").notNull().references(() => sites.id),
+  title: text("title").notNull(),
+  content: text("content").notNull(), // JSON array of bullet points
+  image: text("image"),
+  imagePosition: text("image_position").default("left"), // "left" or "right"
+  displayOrder: integer("display_order").default(0).notNull(),
+  published: boolean("published").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertContentSectionSchema = createInsertSchema(contentSections).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertContentSection = z.infer<typeof insertContentSectionSchema>;
+export type ContentSection = typeof contentSections.$inferSelect;

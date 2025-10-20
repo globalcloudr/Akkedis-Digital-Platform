@@ -13,18 +13,18 @@ export default function ClientSitePage() {
 
   // Fetch site data
   const { data: site, isLoading: siteLoading } = useQuery<Site>({
-    queryKey: ['/api/sites', subdomain],
+    queryKey: [`/api/sites/${subdomain}`],
   });
 
   // Fetch events
   const { data: events = [], isLoading: eventsLoading } = useQuery<Event[]>({
-    queryKey: ['/api/sites', site?.id, 'events'],
+    queryKey: [`/api/sites/${site?.id}/events`],
     enabled: !!site?.id,
   });
 
   // Fetch success stories
   const { data: stories = [], isLoading: storiesLoading } = useQuery<SuccessStory[]>({
-    queryKey: ['/api/sites', site?.id, 'success-stories'],
+    queryKey: [`/api/sites/${site?.id}/success-stories`],
     enabled: !!site?.id,
   });
 
@@ -65,6 +65,7 @@ export default function ClientSitePage() {
         subtitle={site.tagline || "Empowering adults through education"}
         ctaText="View Programs"
         backgroundImage={heroImage}
+        primaryColor={site.primaryColor || undefined}
         onCtaClick={() => console.log("View programs clicked")}
       />
 

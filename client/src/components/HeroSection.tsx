@@ -6,6 +6,7 @@ interface HeroSectionProps {
   ctaText: string;
   ctaLink?: string;
   backgroundImage: string;
+  primaryColor?: string;
   onCtaClick?: () => void;
 }
 
@@ -14,6 +15,7 @@ export default function HeroSection({
   subtitle,
   ctaText,
   backgroundImage,
+  primaryColor,
   onCtaClick,
 }: HeroSectionProps) {
   return (
@@ -38,6 +40,10 @@ export default function HeroSection({
             variant="default"
             onClick={onCtaClick}
             className="text-lg"
+            style={primaryColor ? { 
+              backgroundColor: primaryColor,
+              borderColor: primaryColor,
+            } : undefined}
             data-testid="button-hero-cta"
           >
             {ctaText}

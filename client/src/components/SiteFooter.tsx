@@ -44,10 +44,12 @@ export default function SiteFooter() {
             <h3 className="mb-4 text-lg font-semibold">Services</h3>
             <ul className="space-y-2 text-sm">
               {[
-                "Web Design",
+                "Website Development",
                 "Digital Marketing",
-                "Branding",
-                "Content Services",
+                "Social Media",
+                "Content Marketing",
+                "Branding & Design",
+                "Promotional Products",
               ].map((item) => (
                 <li key={item}>
                   <button

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Menu, Phone, Calendar, Mail, LogIn } from "lucide-react";
-import { SiFacebook, SiTwitter, SiInstagram, SiLinkedin } from "react-icons/si";
+import { SiFacebook, SiX, SiInstagram, SiLinkedin } from "react-icons/si";
 import { useState } from "react";
 import { Link } from "wouter";
 import defaultLogo from "@assets/akkedis 2_1760969721099.png";
@@ -94,7 +94,7 @@ export default function SiteHeader({
                     className="text-muted-foreground hover:text-foreground transition-colors"
                     data-testid="link-twitter"
                   >
-                    <SiTwitter className="h-4 w-4" />
+                    <SiX className="h-4 w-4" />
                   </a>
                 )}
                 {instagramUrl && (

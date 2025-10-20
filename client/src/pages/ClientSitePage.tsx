@@ -88,6 +88,11 @@ export default function ClientSitePage() {
         logoPath={site.logo || undefined}
         customNavigation={navigation}
         primaryColor={site.primaryColor || undefined}
+        phone={site.phone || undefined}
+        facebookUrl={site.facebookUrl || undefined}
+        twitterUrl={site.twitterUrl || undefined}
+        instagramUrl={site.instagramUrl || undefined}
+        linkedinUrl={site.linkedinUrl || undefined}
         isDashboard={false} 
       />
 

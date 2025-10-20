@@ -16,6 +16,10 @@ async function seedClients() {
     description: "Santa Clara Adult Education offers diverse programs to help adults achieve their educational and career goals.",
     missionHeadline: "Santa Clara Adult Education - Empowering Our Community",
     missionStatement: "We provide quality adult education programs that empower students to achieve their personal, educational, and career goals. Through our diverse course offerings and supportive learning environment, we help students build the skills they need to succeed in today's world.",
+    phone: "(408) 423-3500",
+    facebookUrl: "https://facebook.com/santaclaraadulted",
+    twitterUrl: "https://twitter.com/scae_edu",
+    instagramUrl: "https://instagram.com/santaclaraadulted",
     navigation: JSON.stringify([
       { label: "Home", path: "/" },
       { label: "Programs", path: "/programs" },
@@ -40,6 +44,11 @@ async function seedClients() {
     description: "San Mateo Adult & Career Education provides quality adult education programs in a supportive environment.",
     missionHeadline: "San Mateo Adult & Career Education - Your Path to Success",
     missionStatement: "Whether you're looking to advance your career, earn your high school diploma, learn English, or pursue personal enrichment, SMACE offers programs designed to help you succeed. Our experienced instructors and supportive staff are committed to helping you achieve your goals.",
+    phone: "(650) 558-2200",
+    facebookUrl: "https://facebook.com/smace",
+    twitterUrl: "https://twitter.com/smace_edu",
+    instagramUrl: "https://instagram.com/smaceedu",
+    linkedinUrl: "https://linkedin.com/company/smace",
     navigation: JSON.stringify([
       { label: "Home", path: "/" },
       { label: "About Us", path: "/about" },
@@ -62,6 +71,9 @@ async function seedClients() {
     description: "Berkeley Adult School offers comprehensive educational programs for adult learners in the Berkeley community.",
     missionHeadline: "Berkeley Adult School - We are here to serve you!",
     missionStatement: "Want to pursue a hobby with support of an expert teacher and new friends? Want to build your resume and increase your earning power? Want to improve your English for living and working in the US? BAS helps you achieve your goals.",
+    phone: "(510) 644-6150",
+    facebookUrl: "https://facebook.com/berkeleyAdultSchool",
+    instagramUrl: "https://instagram.com/berkeleyadultschool",
     navigation: JSON.stringify([
       { label: "Home", path: "/" },
       { label: "Learn English", path: "/english" },

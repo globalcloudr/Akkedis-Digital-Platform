@@ -8,7 +8,7 @@ import CalendarSection from "@/components/CalendarSection";
 import SuccessStoriesSection from "@/components/SuccessStoriesSection";
 import AnnouncementsSection from "@/components/AnnouncementsSection";
 import ContentWithImageSection from "@/components/ContentWithImageSection";
-import SiteFooter from "@/components/SiteFooter";
+import ClientFooter from "@/components/ClientFooter";
 import type { Site, Event, SuccessStory, FeaturedProgram, Announcement, ContentSection } from "@shared/schema";
 import heroImage from "@assets/generated_images/Akkedis_Digital_hero_image_9b3d48b8.png";
 
@@ -148,7 +148,7 @@ export default function ClientSitePage() {
         />
       ))}
 
-      <SiteFooter />
+      <ClientFooter site={site} />
     </div>
   );
 }

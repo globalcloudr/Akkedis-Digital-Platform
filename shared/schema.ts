@@ -17,6 +17,8 @@ export const sites = pgTable("sites", {
   missionHeadline: text("mission_headline"),
   missionStatement: text("mission_statement"),
   phone: text("phone"),
+  email: text("email"),
+  address: text("address"),
   facebookUrl: text("facebook_url"),
   twitterUrl: text("twitter_url"),
   instagramUrl: text("instagram_url"),

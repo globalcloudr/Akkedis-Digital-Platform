@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "wouter";
 import SiteHeader from "@/components/SiteHeader";
 import InnerPageLayout from "@/components/InnerPageLayout";
-import SiteFooter from "@/components/SiteFooter";
+import ClientFooter from "@/components/ClientFooter";
 import type { Site } from "@shared/schema";
 
 interface InnerPageProps {
@@ -106,7 +106,7 @@ export default function InnerPage({ pageTitle = "Page" }: InnerPageProps) {
         </div>
       </InnerPageLayout>
 
-      <SiteFooter />
+      <ClientFooter site={site} />
     </div>
   );
 }

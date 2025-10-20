@@ -68,9 +68,6 @@ async function seedClients() {
       { label: "Finish Your Diploma", path: "/diploma" },
       { label: "Gain Work Skills", path: "/work-skills" },
       { label: "Enrich Your Life", path: "/enrichment" },
-      { label: "Events", path: "/events" },
-      { label: "Class Catalog", path: "/catalog" },
-      { label: "Register", path: "/register" },
     ]),
     active: true,
   }).returning();

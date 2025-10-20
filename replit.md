@@ -108,11 +108,23 @@ Educational-themed images for prototyping:
   - Each client has varying numbers of success stories (some have a few, others have many)
   - Need flexible display system to accommodate different quantities
 
-### Phase 3: Self-Service Platform
-- Client dashboard for managing their own site
-- Template customization tools
-- Content editing interface
-- Analytics and reporting
+### Phase 3: Self-Service Client Portal
+See detailed requirements in `client-portal-requirements.md`
+
+**Core Features**:
+- **Client Login**: Replit Auth-based authentication system
+- **Dashboard**: Central hub for clients to manage their institution's website and services
+- **Content Management**: Update website content, manage success stories, add events
+- **Communication Center**: Message Akkedis Digital, submit newsletter content
+- **Service Management**: View subscribed services and usage
+- **Design Requests**: Submit and track flyer/brochure/design requests
+- **Social Media Collaboration**: Submit post ideas, review drafts
+
+**User Experience Goals**:
+- Self-service reduces workload on Akkedis team
+- Clients have 24/7 access to submit requests and view status
+- Transparent communication and project tracking
+- Mobile-friendly for busy administrators
 
 ## Database Schema (To Be Designed)
 Future tables will need to support:

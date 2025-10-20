@@ -100,9 +100,45 @@ A self-service client portal where California Adult Education institutions can l
 - Email notifications via service like SendGrid/Mailgun
 - File storage for uploaded assets
 
-## Questions to Determine
-1. Should clients be able to directly publish content changes, or submit for Akkedis approval first?
-2. What level of content editing do you want clients to have? (Full HTML editor vs simple text/image updates)
-3. Do you want clients to see pricing/billing information in the portal?
-4. Should there be a ticket system for tracking requests, or just a messaging interface?
-5. Do you want automated notifications (email/SMS) when clients submit requests?
+## Design Decisions
+
+### ✅ Content Publishing Workflow
+**Decision**: Clients submit changes for approval - NOT published directly to live site
+- **Reasoning**: Prevents formatting issues and content overload
+- **Implementation**: Changes go to "Pending Approval" queue that Akkedis reviews before publishing
+
+### ✅ Content Editing Scope
+**Decision**: Clients can only update specific sections
+- **Allowed**: 
+  - Pages (predefined content areas)
+  - Calendar of Events (add/edit events)
+  - Blog Posts / Success Stories
+- **Not Allowed**: 
+  - Site-wide design changes
+  - Navigation structure
+  - Template modifications
+  - Advanced HTML/CSS editing
+
+### ✅ Request Tracking
+**Decision**: Messaging interface (not formal ticket system)
+- Simple, conversational communication
+- Request history visible in message thread
+- Status updates via messages
+
+### ✅ Notifications
+**Decision**: Email notifications enabled
+- Akkedis gets email when clients submit:
+  - Content change requests
+  - Messages
+  - Design requests
+  - Newsletter submissions
+- Clients get email when:
+  - Akkedis responds to messages
+  - Content is approved/published
+  - Design work is complete
+
+### 🔲 Pricing/Billing Display
+**Status**: To be determined
+- Should clients see their current package details?
+- Should they see billing history?
+- Should they be able to upgrade packages through the portal?

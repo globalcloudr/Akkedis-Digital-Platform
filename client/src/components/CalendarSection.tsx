@@ -23,11 +23,28 @@ export default function CalendarSection({ events, primaryColor = "#ff6b00" }: Ca
   };
 
   return (
-    <div className="py-16">
-      <div className="container mx-auto px-4">
+    <section className="py-20 relative overflow-hidden" style={{
+      background: primaryColor ? `linear-gradient(180deg, ${primaryColor}05 0%, transparent 100%)` : 'transparent'
+    }}>
+      {/* Decorative Elements */}
+      <div 
+        className="absolute top-10 left-10 w-32 h-32 rounded-full opacity-10 blur-2xl"
+        style={{ backgroundColor: primaryColor }}
+      />
+      <div 
+        className="absolute bottom-20 right-20 w-40 h-40 rounded-full opacity-10 blur-3xl"
+        style={{ backgroundColor: primaryColor }}
+      />
+      
+      <div className="container mx-auto px-4 relative z-10">
         <div className="mb-12 text-center">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <Calendar className="h-8 w-8" style={{ color: primaryColor }} />
+            <div 
+              className="w-14 h-14 rounded-xl flex items-center justify-center"
+              style={{ backgroundColor: `${primaryColor}15` }}
+            >
+              <Calendar className="h-7 w-7" style={{ color: primaryColor }} />
+            </div>
             <h2 className="text-3xl font-bold md:text-4xl">
               Upcoming Events
             </h2>
@@ -44,8 +61,20 @@ export default function CalendarSection({ events, primaryColor = "#ff6b00" }: Ca
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
             {events.map((event) => (
-              <Card key={event.id} className="hover-elevate" data-testid={`card-event-${event.id}`}>
-                <CardHeader>
+              <Card key={event.id} className="hover-elevate relative group overflow-hidden" data-testid={`card-event-${event.id}`}>
+                {/* Decorative corner */}
+                <div 
+                  className="absolute top-0 left-0 w-2 h-full opacity-70"
+                  style={{ backgroundColor: primaryColor }}
+                />
+                <div 
+                  className="absolute bottom-0 right-0 w-16 h-16 opacity-5 group-hover:opacity-10 transition-opacity"
+                  style={{ 
+                    background: primaryColor ? `radial-gradient(circle at bottom right, ${primaryColor} 0%, transparent 70%)` : undefined 
+                  }}
+                />
+                
+                <CardHeader className="pl-6">
                   {event.category && (
                     <div 
                       className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3 w-fit"
@@ -62,7 +91,7 @@ export default function CalendarSection({ events, primaryColor = "#ff6b00" }: Ca
                     {event.title}
                   </h3>
                 </CardHeader>
-                <CardContent className="space-y-3">
+                <CardContent className="space-y-3 pl-6">
                   {event.description && (
                     <p className="text-sm text-muted-foreground" data-testid={`text-event-description-${event.id}`}>
                       {event.description}
@@ -88,6 +117,6 @@ export default function CalendarSection({ events, primaryColor = "#ff6b00" }: Ca
           </div>
         )}
       </div>
-    </div>
+    </section>
   );
 }

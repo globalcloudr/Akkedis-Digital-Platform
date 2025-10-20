@@ -94,9 +94,16 @@ Educational-themed images for prototyping:
 - Calendar of Events system with event management
 - Digital Asset Management (DAM) system
 - Registration system integration (embed codes)
-- Student success story showcase
+- Student success story showcase (variable quantity per client - some have a few, some have many)
 - Newsletter signup forms
 - Advanced content management
+
+### Content Terminology
+**Important Distinction**:
+- **Akkedis Digital Site**: "Testimonials" - feedback from client institutions about Akkedis services
+- **Client Institution Sites**: "Success Stories" - showcase of past student achievements and transformations
+  - Each client has varying numbers of success stories (some have a few, others have many)
+  - Need flexible display system to accommodate different quantities
 
 ### Phase 3: Self-Service Platform
 - Client dashboard for managing their own site

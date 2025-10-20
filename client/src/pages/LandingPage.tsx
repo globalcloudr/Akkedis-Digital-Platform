@@ -87,11 +87,10 @@ export default function LandingPage() {
         <div className="container mx-auto px-4">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold md:text-4xl">
-              Success Stories
+              Client Testimonials
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Read how our education marketing solutions transformed learning
-              communities.
+              Hear from California Adult Education leaders about our partnership and results.
             </p>
           </div>
 

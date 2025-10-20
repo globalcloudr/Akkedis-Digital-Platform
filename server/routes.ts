@@ -1,11 +1,100 @@
-import type { Express } from "express";
+import type { Express, RequestHandler } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
-import { sites, events, successStories, featuredPrograms, announcements, contentSections } from "@shared/schema";
+import { sites, events, successStories, featuredPrograms, announcements, contentSections, insertFeaturedProgramSchema, insertAnnouncementSchema, insertContentSectionSchema, insertEventSchema, insertSuccessStorySchema } from "@shared/schema";
 import { eq, and, desc, asc } from "drizzle-orm";
+import { setupAuth, isAuthenticated } from "./replitAuth";
+
+// Middleware to check if user has access to a specific site
+const hasSiteAccess: RequestHandler = async (req, res, next) => {
+  try {
+    const user = req.user as any;
+    const userId = user?.claims?.sub;
+    
+    if (!userId) {
+      return res.status(401).json({ error: "Unauthorized" });
+    }
+
+    const userData = await storage.getUser(userId);
+    
+    if (!userData) {
+      return res.status(401).json({ error: "User not found" });
+    }
+
+    // Akkedis admins can access all sites
+    if (userData.role === "admin") {
+      return next();
+    }
+
+    // Client users can only access their assigned site
+    const { siteId } = req.params;
+    if (userData.siteId !== siteId) {
+      return res.status(403).json({ error: "Forbidden: You don't have access to this site" });
+    }
+
+    next();
+  } catch (error) {
+    console.error("Error checking site access:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+};
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Setup Replit Auth
+  await setupAuth(app);
+
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Update user's site assignment (admin only)
+  app.post('/api/auth/user/site', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { siteId, targetUserId } = req.body;
+      
+      // Get the current user's data
+      const currentUser = await storage.getUser(userId);
+      
+      if (!currentUser) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      // Only admins can change site assignments
+      if (currentUser.role !== "admin") {
+        return res.status(403).json({ error: "Only administrators can change site assignments" });
+      }
+
+      // Validate the target site exists
+      const [site] = await db.select().from(sites).where(eq(sites.id, siteId));
+      if (!site) {
+        return res.status(404).json({ error: "Site not found" });
+      }
+      
+      // Update the target user's site (or current user if no targetUserId provided)
+      const userToUpdate = targetUserId || userId;
+      const user = await storage.updateUserSite(userToUpdate, siteId);
+      
+      if (!user) {
+        return res.status(404).json({ error: "Target user not found" });
+      }
+      
+      res.json(user);
+    } catch (error) {
+      console.error("Error updating user site:", error);
+      res.status(500).json({ error: "Failed to update user site" });
+    }
+  });
+
   // Get all active sites for showcase
   app.get("/api/sites", async (req, res) => {
     try {
@@ -124,6 +213,263 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching content sections:", error);
       res.status(500).json({ error: "Failed to fetch content sections" });
+    }
+  });
+
+  // ====== PROTECTED ADMIN ENDPOINTS ======
+
+  // Featured Programs Management
+  app.get("/api/admin/:siteId/featured-programs", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const programs = await storage.getFeaturedPrograms(siteId);
+      res.json(programs);
+    } catch (error) {
+      console.error("Error fetching featured programs:", error);
+      res.status(500).json({ error: "Failed to fetch featured programs" });
+    }
+  });
+
+  app.post("/api/admin/:siteId/featured-programs", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const validatedData = insertFeaturedProgramSchema.parse({ ...req.body, siteId });
+      const program = await storage.createFeaturedProgram(validatedData);
+      res.json(program);
+    } catch (error) {
+      console.error("Error creating featured program:", error);
+      res.status(500).json({ error: "Failed to create featured program" });
+    }
+  });
+
+  app.patch("/api/admin/:siteId/featured-programs/:id", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const program = await storage.updateFeaturedProgram(id, req.body);
+      res.json(program);
+    } catch (error) {
+      console.error("Error updating featured program:", error);
+      res.status(500).json({ error: "Failed to update featured program" });
+    }
+  });
+
+  app.delete("/api/admin/:siteId/featured-programs/:id", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.deleteFeaturedProgram(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting featured program:", error);
+      res.status(500).json({ error: "Failed to delete featured program" });
+    }
+  });
+
+  // Announcements Management
+  app.get("/api/admin/:siteId/announcements", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const siteAnnouncements = await storage.getAnnouncements(siteId);
+      res.json(siteAnnouncements);
+    } catch (error) {
+      console.error("Error fetching announcements:", error);
+      res.status(500).json({ error: "Failed to fetch announcements" });
+    }
+  });
+
+  app.post("/api/admin/:siteId/announcements", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const validatedData = insertAnnouncementSchema.parse({ ...req.body, siteId });
+      const announcement = await storage.createAnnouncement(validatedData);
+      res.json(announcement);
+    } catch (error) {
+      console.error("Error creating announcement:", error);
+      res.status(500).json({ error: "Failed to create announcement" });
+    }
+  });
+
+  app.patch("/api/admin/:siteId/announcements/:id", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const announcement = await storage.updateAnnouncement(id, req.body);
+      res.json(announcement);
+    } catch (error) {
+      console.error("Error updating announcement:", error);
+      res.status(500).json({ error: "Failed to update announcement" });
+    }
+  });
+
+  app.delete("/api/admin/:siteId/announcements/:id", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.deleteAnnouncement(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting announcement:", error);
+      res.status(500).json({ error: "Failed to delete announcement" });
+    }
+  });
+
+  // Content Sections Management
+  app.get("/api/admin/:siteId/content-sections", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const sections = await storage.getContentSections(siteId);
+      res.json(sections);
+    } catch (error) {
+      console.error("Error fetching content sections:", error);
+      res.status(500).json({ error: "Failed to fetch content sections" });
+    }
+  });
+
+  app.post("/api/admin/:siteId/content-sections", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const validatedData = insertContentSectionSchema.parse({ ...req.body, siteId });
+      const section = await storage.createContentSection(validatedData);
+      res.json(section);
+    } catch (error) {
+      console.error("Error creating content section:", error);
+      res.status(500).json({ error: "Failed to create content section" });
+    }
+  });
+
+  app.patch("/api/admin/:siteId/content-sections/:id", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const section = await storage.updateContentSection(id, req.body);
+      res.json(section);
+    } catch (error) {
+      console.error("Error updating content section:", error);
+      res.status(500).json({ error: "Failed to update content section" });
+    }
+  });
+
+  app.delete("/api/admin/:siteId/content-sections/:id", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.deleteContentSection(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting content section:", error);
+      res.status(500).json({ error: "Failed to delete content section" });
+    }
+  });
+
+  // Events Management
+  app.get("/api/admin/:siteId/events", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const siteEvents = await storage.getEvents(siteId);
+      res.json(siteEvents);
+    } catch (error) {
+      console.error("Error fetching events:", error);
+      res.status(500).json({ error: "Failed to fetch events" });
+    }
+  });
+
+  app.post("/api/admin/:siteId/events", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const validatedData = insertEventSchema.parse({ ...req.body, siteId });
+      const event = await storage.createEvent(validatedData);
+      res.json(event);
+    } catch (error) {
+      console.error("Error creating event:", error);
+      res.status(500).json({ error: "Failed to create event" });
+    }
+  });
+
+  app.patch("/api/admin/:siteId/events/:id", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const event = await storage.updateEvent(id, req.body);
+      res.json(event);
+    } catch (error) {
+      console.error("Error updating event:", error);
+      res.status(500).json({ error: "Failed to update event" });
+    }
+  });
+
+  app.delete("/api/admin/:siteId/events/:id", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.deleteEvent(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting event:", error);
+      res.status(500).json({ error: "Failed to delete event" });
+    }
+  });
+
+  // Success Stories Management
+  app.get("/api/admin/:siteId/success-stories", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const stories = await storage.getSuccessStories(siteId);
+      res.json(stories);
+    } catch (error) {
+      console.error("Error fetching success stories:", error);
+      res.status(500).json({ error: "Failed to fetch success stories" });
+    }
+  });
+
+  app.post("/api/admin/:siteId/success-stories", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const validatedData = insertSuccessStorySchema.parse({ ...req.body, siteId });
+      const story = await storage.createSuccessStory(validatedData);
+      res.json(story);
+    } catch (error) {
+      console.error("Error creating success story:", error);
+      res.status(500).json({ error: "Failed to create success story" });
+    }
+  });
+
+  app.patch("/api/admin/:siteId/success-stories/:id", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const story = await storage.updateSuccessStory(id, req.body);
+      res.json(story);
+    } catch (error) {
+      console.error("Error updating success story:", error);
+      res.status(500).json({ error: "Failed to update success story" });
+    }
+  });
+
+  app.delete("/api/admin/:siteId/success-stories/:id", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.deleteSuccessStory(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting success story:", error);
+      res.status(500).json({ error: "Failed to delete success story" });
+    }
+  });
+
+  // Site Settings Management
+  app.patch("/api/admin/:siteId/mission", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const { headline, statement } = req.body;
+      const site = await storage.updateSiteMission(siteId, headline, statement);
+      res.json(site);
+    } catch (error) {
+      console.error("Error updating mission:", error);
+      res.status(500).json({ error: "Failed to update mission" });
+    }
+  });
+
+  app.patch("/api/admin/:siteId/navigation", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const { navigation } = req.body;
+      const site = await storage.updateSiteNavigation(siteId, navigation);
+      res.json(site);
+    } catch (error) {
+      console.error("Error updating navigation:", error);
+      res.status(500).json({ error: "Failed to update navigation" });
     }
   });
 

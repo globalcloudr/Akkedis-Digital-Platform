@@ -65,6 +65,7 @@ export default function ClientSitePage() {
         siteName={site.name} 
         logoPath={site.logo || undefined}
         customNavigation={navigation}
+        primaryColor={site.primaryColor || undefined}
         isDashboard={false} 
       />
 

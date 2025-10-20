@@ -14,6 +14,7 @@ interface SiteHeaderProps {
   logoPath?: string;
   isDashboard?: boolean;
   customNavigation?: NavItem[];
+  primaryColor?: string;
   onMenuClick?: () => void;
 }
 
@@ -22,6 +23,7 @@ export default function SiteHeader({
   logoPath,
   isDashboard = false,
   customNavigation,
+  primaryColor,
   onMenuClick,
 }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -96,6 +98,10 @@ export default function SiteHeader({
             <Button
               variant="default"
               onClick={() => console.log('CTA clicked')}
+              style={primaryColor ? {
+                backgroundColor: primaryColor,
+                borderColor: primaryColor,
+              } : undefined}
               data-testid={customNavigation ? "button-enroll-now" : "button-get-started"}
             >
               {customNavigation ? "Enroll Now" : "Get Started"}

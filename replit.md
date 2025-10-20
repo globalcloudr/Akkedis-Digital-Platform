@@ -63,6 +63,31 @@ A custom multi-tenant website platform for Akkedis Digital, a marketing agency s
 - ✅ Reusable component library
 - ✅ Mission & Values section
 - ✅ Success stories/testimonials section
+- ✅ Multi-tenant database schema with support for:
+  - Client sites with custom branding (logos, colors, taglines)
+  - Custom navigation menus per client
+  - Calendar events management
+  - Student success stories
+  - Custom pages
+  - User authentication
+- ✅ Three live client site prototypes:
+  - **Santa Clara Adult Education** (`/client/santaclara`)
+    - Orange branding (#ff6600)
+    - Custom navigation: Home, Programs, ESL, High School Diploma, Career Training, Events, Contact
+    - Logo displayed in header
+    - Sample events and success stories
+  - **San Mateo Adult & Career Education** (`/client/sanmateo`)
+    - Red branding (#cc0000)
+    - Custom navigation: Home, Course Catalog, Get Career Ready, Earn Your GED, High School Diploma, Be an Active Adult, Learn English, Enroll Now
+    - Logo displayed in header
+    - Sample events and success stories
+  - **Berkeley Adult School** (`/client/berkeley`)
+    - Green branding (#006633)
+    - Custom navigation: Home, Learn English, Finish Your Diploma, Gain Work Skills, Enrich Your Life, Events, Class Catalog, Register
+    - Logo displayed in header
+    - Sample events and success stories
+- ✅ Calendar of Events component with filtering and display
+- ✅ Student Success Stories showcase component
 
 ### Generated Assets
 Educational-themed images for prototyping:
@@ -73,14 +98,16 @@ Educational-themed images for prototyping:
 - Classroom photos
 
 ### Key Components
-- `SiteHeader` - Main navigation header
-- `HeroSection` - Landing page hero with CTA
+- `SiteHeader` - Main navigation header (supports custom logos and navigation menus)
+- `HeroSection` - Landing page hero with CTA (supports custom primary colors)
 - `ServiceCard` - Reusable service display card
 - `TestimonialCard` - Client testimonial display
 - `MissionValues` - Mission and values section
 - `TemplateSelector` - Template selection interface
 - `ClientSiteCard` - Dashboard site card
 - `SiteFooter` - Footer with newsletter signup
+- `CalendarSection` - Event calendar display with date formatting and categories
+- `SuccessStoriesSection` - Student success story showcase with quotes and programs
 
 ## Planned Features (Phased Development)
 
@@ -126,25 +153,56 @@ See detailed requirements in `client-portal-requirements.md`
 - Transparent communication and project tracking
 - Mobile-friendly for busy administrators
 
-## Database Schema (To Be Designed)
-Future tables will need to support:
-- Sites (client institutions)
-- Site configurations
-- Users (Akkedis staff + client users)
+## Database Schema
+
+### Implemented Tables
+- **sites** - Client institution sites with:
+  - id, name, domain, subdomain
+  - logo path
+  - primaryColor, secondaryColor
+  - tagline, description
+  - navigation (JSON string of menu items)
+  - active status, timestamps
+- **events** - Calendar events with:
+  - id, siteId (foreign key to sites)
+  - title, description
+  - startDate, endDate
+  - location, category
+  - published status, timestamps
+- **successStories** - Student success stories with:
+  - id, siteId (foreign key to sites)
+  - studentName, story, quote
+  - image path, program, year
+  - published status, timestamps
+- **pages** - Custom pages for client sites with:
+  - id, siteId (foreign key to sites)
+  - title, slug, content
+  - published status, timestamps
+- **users** - User accounts with:
+  - id, username, password
+  - siteId (foreign key to sites, nullable)
+  - role (akkedis_admin or client)
+
+### Future Tables
 - Templates
-- Pages/Content
-- Events (for calendar)
 - Digital assets (for DAM)
 - Forms/Submissions
+- Messages/Communications
 
 ## Important Files
 - `client/src/pages/LandingPage.tsx` - Main Akkedis Digital landing page
 - `client/src/pages/PricingPage.tsx` - Package pricing page
 - `client/src/pages/DashboardPage.tsx` - Admin dashboard (prototype)
 - `client/src/pages/TemplateSelectionPage.tsx` - Template picker (prototype)
-- `client/src/components/SiteHeader.tsx` - Navigation header
+- `client/src/pages/ClientSitePage.tsx` - Dynamic client site template page
+- `client/src/components/SiteHeader.tsx` - Navigation header with custom logo/menu support
+- `client/src/components/CalendarSection.tsx` - Event calendar component
+- `client/src/components/SuccessStoriesSection.tsx` - Success stories showcase
 - `client/src/index.css` - Global styles and brand colors
 - `server/db.ts` - Database configuration
+- `server/routes.ts` - API routes for site data, events, and stories
+- `server/seed-clients.ts` - Database seeding for client sites
+- `shared/schema.ts` - Database schema definitions
 
 ## Design Guidelines
 Stored in `design_guidelines.md` - contains detailed design system specifications for:

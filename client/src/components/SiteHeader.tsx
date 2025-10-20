@@ -21,6 +21,7 @@ interface SiteHeaderProps {
   twitterUrl?: string;
   instagramUrl?: string;
   linkedinUrl?: string;
+  subdomain?: string;
   onMenuClick?: () => void;
 }
 
@@ -35,6 +36,7 @@ export default function SiteHeader({
   twitterUrl,
   instagramUrl,
   linkedinUrl,
+  subdomain,
   onMenuClick,
 }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -55,7 +57,14 @@ export default function SiteHeader({
         { label: "Contact", path: "/#contact" }
       ];
 
-  const navItems = customNavigation || defaultNavItems;
+  // Transform navigation paths for client sites
+  const navItems = customNavigation && subdomain
+    ? customNavigation.map(item => ({
+        ...item,
+        path: item.path === '/' ? `/client/${subdomain}` : `/client/${subdomain}${item.path}`
+      }))
+    : customNavigation || defaultNavItems;
+
   const hasTopBar = customNavigation && (phone || facebookUrl || twitterUrl || instagramUrl || linkedinUrl);
 
   return (

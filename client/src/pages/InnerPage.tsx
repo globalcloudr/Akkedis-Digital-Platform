@@ -66,6 +66,7 @@ export default function InnerPage({ pageTitle = "Page" }: InnerPageProps) {
         twitterUrl={site.twitterUrl || undefined}
         instagramUrl={site.instagramUrl || undefined}
         linkedinUrl={site.linkedinUrl || undefined}
+        subdomain={subdomain}
         isDashboard={false} 
       />
 

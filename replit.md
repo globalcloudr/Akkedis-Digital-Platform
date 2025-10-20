@@ -72,17 +72,24 @@ A custom multi-tenant website platform for Akkedis Digital, a marketing agency s
   - User authentication
 - ✅ Three live client site prototypes:
   - **Santa Clara Adult Education** (`/client/santaclara`)
-    - Orange branding (#ff6600)
+    - Official branding: Orange #ff6600 (primary), Blue #0066cc (secondary)
+    - Tagline: "Where learning and community meet"
     - Custom navigation: Home, Programs, ESL, High School Diploma, Career Training, Events, Contact
     - Logo displayed in header
     - Sample events and success stories
   - **San Mateo Adult & Career Education** (`/client/sanmateo`)
-    - Red branding (#cc0000)
-    - Custom navigation: Home, Course Catalog, Get Career Ready, Earn Your GED, High School Diploma, Be an Active Adult, Learn English, Enroll Now
-    - Logo displayed in header
+    - Official branding: Red #cc0000 (primary), Blue #003366 (secondary)
+    - Tagline: "Building futures through education"
+    - Custom navigation: Home, About Us, Catalog, Programs, Student Life
+    - High-quality logo (768x105px) displayed in header
     - Sample events and success stories
   - **Berkeley Adult School** (`/client/berkeley`)
-    - Green branding (#006633)
+    - Official branding per BAS Brand Guidelines:
+      - Primary: Dark Blue #114E90 (Pantone 2945U)
+      - Secondary: Light Blue #2384CC (Pantone 2995U)
+      - Accent: Green #8DB46A (Pantone 358U)
+    - Tagline: "Empowering adults through lifelong learning"
+    - Typography: Montserrat Bold (BAS), Avenir Black/Medium
     - Custom navigation: Home, Learn English, Finish Your Diploma, Gain Work Skills, Enrich Your Life, Events, Class Catalog, Register
     - Logo displayed in header
     - Sample events and success stories

@@ -14,6 +14,7 @@ export const sites = pgTable("sites", {
   secondaryColor: text("secondary_color"),
   tagline: text("tagline"),
   description: text("description"),
+  navigation: text("navigation"), // JSON string of navigation menu items
   active: boolean("active").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

@@ -14,6 +14,15 @@ async function seedClients() {
     secondaryColor: "#0066cc", // Blue from logo
     tagline: "Where learning and community meet",
     description: "Santa Clara Adult Education offers diverse programs to help adults achieve their educational and career goals.",
+    navigation: JSON.stringify([
+      { label: "Home", path: "/" },
+      { label: "Programs", path: "/programs" },
+      { label: "ESL", path: "/esl" },
+      { label: "High School Diploma", path: "/diploma" },
+      { label: "Career Training", path: "/career" },
+      { label: "Events", path: "/events" },
+      { label: "Contact", path: "/contact" },
+    ]),
     active: true,
   }).returning();
 
@@ -27,6 +36,16 @@ async function seedClients() {
     secondaryColor: "#003366", // Blue from logo
     tagline: "Building futures through education",
     description: "San Mateo Adult & Career Education provides quality adult education programs in a supportive environment.",
+    navigation: JSON.stringify([
+      { label: "Home", path: "/" },
+      { label: "Course Catalog", path: "/catalog" },
+      { label: "Get Career Ready", path: "/career-ready" },
+      { label: "Earn Your GED", path: "/ged" },
+      { label: "High School Diploma", path: "/diploma" },
+      { label: "Be an Active Adult", path: "/active-adult" },
+      { label: "Learn English", path: "/english" },
+      { label: "Enroll Now", path: "/enroll" },
+    ]),
     active: true,
   }).returning();
 
@@ -40,6 +59,16 @@ async function seedClients() {
     secondaryColor: "#0066cc", // Blue from logo
     tagline: "Empowering adults through lifelong learning",
     description: "Berkeley Adult School offers comprehensive educational programs for adult learners in the Berkeley community.",
+    navigation: JSON.stringify([
+      { label: "Home", path: "/" },
+      { label: "Learn English", path: "/english" },
+      { label: "Finish Your Diploma", path: "/diploma" },
+      { label: "Gain Work Skills", path: "/work-skills" },
+      { label: "Enrich Your Life", path: "/enrichment" },
+      { label: "Events", path: "/events" },
+      { label: "Class Catalog", path: "/catalog" },
+      { label: "Register", path: "/register" },
+    ]),
     active: true,
   }).returning();
 

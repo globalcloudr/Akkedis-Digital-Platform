@@ -47,6 +47,9 @@ export default function ClientSitePage() {
     );
   }
 
+  // Parse navigation JSON
+  const navigation = site.navigation ? JSON.parse(site.navigation) : undefined;
+
   return (
     <div className="min-h-screen">
       <style>
@@ -58,7 +61,12 @@ export default function ClientSitePage() {
         `}
       </style>
 
-      <SiteHeader siteName={site.name} isDashboard={false} />
+      <SiteHeader 
+        siteName={site.name} 
+        logoPath={site.logo || undefined}
+        customNavigation={navigation}
+        isDashboard={false} 
+      />
 
       <HeroSection
         title={site.name}

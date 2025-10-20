@@ -2,22 +2,31 @@ import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
-import logo from "@assets/akkedis 2_1760969721099.png";
+import defaultLogo from "@assets/akkedis 2_1760969721099.png";
+
+interface NavItem {
+  label: string;
+  path: string;
+}
 
 interface SiteHeaderProps {
   siteName?: string;
+  logoPath?: string;
   isDashboard?: boolean;
+  customNavigation?: NavItem[];
   onMenuClick?: () => void;
 }
 
 export default function SiteHeader({
   siteName = "Akkedis Digital",
+  logoPath,
   isDashboard = false,
+  customNavigation,
   onMenuClick,
 }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const navItems = isDashboard
+  const defaultNavItems = isDashboard
     ? [
         { label: "Dashboard", path: "/dashboard" },
         { label: "Sites", path: "/dashboard" },
@@ -31,6 +40,8 @@ export default function SiteHeader({
         { label: "About", path: "/#about" },
         { label: "Contact", path: "/#contact" }
       ];
+
+  const navItems = customNavigation || defaultNavItems;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -48,9 +59,9 @@ export default function SiteHeader({
             </Button>
           )}
           <img 
-            src={logo} 
+            src={logoPath || defaultLogo} 
             alt={siteName}
-            className="h-8"
+            className="h-8 object-contain"
             data-testid="image-logo"
           />
         </div>

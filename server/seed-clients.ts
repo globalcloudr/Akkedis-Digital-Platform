@@ -38,13 +38,10 @@ async function seedClients() {
     description: "San Mateo Adult & Career Education provides quality adult education programs in a supportive environment.",
     navigation: JSON.stringify([
       { label: "Home", path: "/" },
-      { label: "Course Catalog", path: "/catalog" },
-      { label: "Get Career Ready", path: "/career-ready" },
-      { label: "Earn Your GED", path: "/ged" },
-      { label: "High School Diploma", path: "/diploma" },
-      { label: "Be an Active Adult", path: "/active-adult" },
-      { label: "Learn English", path: "/english" },
-      { label: "Enroll Now", path: "/enroll" },
+      { label: "About Us", path: "/about" },
+      { label: "Catalog", path: "/catalog" },
+      { label: "Programs", path: "/programs" },
+      { label: "Student Life", path: "/student-life" },
     ]),
     active: true,
   }).returning();

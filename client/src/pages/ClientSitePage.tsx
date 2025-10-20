@@ -137,7 +137,8 @@ export default function ClientSitePage() {
 
       <SuccessStoriesSection 
         stories={stories} 
-        primaryColor={site.primaryColor || undefined} 
+        primaryColor={site.primaryColor || undefined}
+        backgroundImage={site.successStoriesBackgroundImage || undefined}
       />
 
       {contentSections.map((section) => (

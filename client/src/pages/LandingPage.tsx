@@ -2,6 +2,7 @@ import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/HeroSection";
 import MissionValues from "@/components/MissionValues";
 import ServiceCard from "@/components/ServiceCard";
+import PortfolioSection from "@/components/PortfolioSection";
 import TestimonialCard from "@/components/TestimonialCard";
 import SiteFooter from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
@@ -82,6 +83,8 @@ export default function LandingPage() {
           </div>
         </div>
       </div>
+
+      <PortfolioSection />
 
       <div id="about" className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">

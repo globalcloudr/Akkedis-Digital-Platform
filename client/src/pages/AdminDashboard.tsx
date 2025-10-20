@@ -14,6 +14,7 @@ import MissionEditor from "@/components/admin/MissionEditor";
 import NavigationEditor from "@/components/admin/NavigationEditor";
 import FooterMenuEditor from "@/components/admin/FooterMenuEditor";
 import FooterSettingsEditor from "@/components/admin/FooterSettingsEditor";
+import SuccessStoriesSettingsEditor from "@/components/admin/SuccessStoriesSettingsEditor";
 
 export default function AdminDashboard() {
   const { toast } = useToast();
@@ -180,12 +181,7 @@ export default function AdminDashboard() {
             </TabsContent>
 
             <TabsContent value="content">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Content Sections</CardTitle>
-                  <CardDescription>Manage content sections with images (Coming Soon)</CardDescription>
-                </CardHeader>
-              </Card>
+              <SuccessStoriesSettingsEditor siteId={selectedSiteId} site={currentSite} />
             </TabsContent>
 
             <TabsContent value="events">

@@ -20,6 +20,7 @@ export const sites = pgTable("sites", {
   email: text("email"),
   address: text("address"),
   footerLegalText: text("footer_legal_text"),
+  successStoriesBackgroundImage: text("success_stories_background_image"),
   facebookUrl: text("facebook_url"),
   twitterUrl: text("twitter_url"),
   instagramUrl: text("instagram_url"),

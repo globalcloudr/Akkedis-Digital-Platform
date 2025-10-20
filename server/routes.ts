@@ -6,6 +6,21 @@ import { sites, events, successStories } from "@shared/schema";
 import { eq, and, desc } from "drizzle-orm";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Get all active sites for showcase
+  app.get("/api/sites", async (req, res) => {
+    try {
+      const allSites = await db
+        .select()
+        .from(sites)
+        .where(eq(sites.active, true));
+
+      res.json(allSites);
+    } catch (error) {
+      console.error("Error fetching sites:", error);
+      res.status(500).json({ error: "Failed to fetch sites" });
+    }
+  });
+
   // Get site by subdomain
   app.get("/api/sites/:subdomain", async (req, res) => {
     try {

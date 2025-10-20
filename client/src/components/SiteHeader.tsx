@@ -36,6 +36,7 @@ export default function SiteHeader({
     : [
         { label: "Home", path: "/" },
         { label: "Services", path: "/#services" },
+        { label: "Clients", path: "/clients" },
         { label: "Pricing", path: "/pricing" },
         { label: "About", path: "/#about" },
         { label: "Contact", path: "/#contact" }

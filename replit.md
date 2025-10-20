@@ -194,11 +194,13 @@ See detailed requirements in `client-portal-requirements.md`
 - `client/src/pages/PricingPage.tsx` - Package pricing page
 - `client/src/pages/DashboardPage.tsx` - Admin dashboard (prototype)
 - `client/src/pages/TemplateSelectionPage.tsx` - Template picker (prototype)
+- `client/src/pages/ClientShowcasePage.tsx` - Client showcase page displaying all client sites
 - `client/src/pages/ClientSitePage.tsx` - Dynamic client site template page
 - `client/src/components/SiteHeader.tsx` - Navigation header with custom logo/menu support
 - `client/src/components/CalendarSection.tsx` - Event calendar component
 - `client/src/components/SuccessStoriesSection.tsx` - Success stories showcase
 - `client/src/index.css` - Global styles and brand colors
+- `server/index.ts` - Express server setup with static asset serving
 - `server/db.ts` - Database configuration
 - `server/routes.ts` - API routes for site data, events, and stories
 - `server/seed-clients.ts` - Database seeding for client sites

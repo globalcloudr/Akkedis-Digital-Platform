@@ -1,5 +1,6 @@
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 import { useState } from "react";
 
 export default function SiteFooter() {
@@ -84,6 +85,11 @@ export default function SiteFooter() {
 
         <div className="mt-8 border-t pt-8 text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Akkedis Digital. All rights reserved.</p>
+          <p className="mt-2">
+            <Link href="/admin" className="hover:text-foreground transition-colors" data-testid="link-admin-login">
+              Admin Login
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

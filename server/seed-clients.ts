@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { sites, events, successStories } from "@shared/schema";
+import { sites, events, successStories, featuredPrograms, announcements, contentSections } from "@shared/schema";
 
 async function seedClients() {
   console.log("Seeding client sites...");
@@ -10,10 +10,12 @@ async function seedClients() {
     domain: "santaclaraadulted.org",
     subdomain: "santaclara",
     logo: "/assets/scae logo for email_1760974587478.jpg",
-    primaryColor: "#ff6600", // Orange from logo
-    secondaryColor: "#0066cc", // Blue from logo
+    primaryColor: "#ff6600",
+    secondaryColor: "#0066cc",
     tagline: "Where learning and community meet",
     description: "Santa Clara Adult Education offers diverse programs to help adults achieve their educational and career goals.",
+    missionHeadline: "Santa Clara Adult Education - Empowering Our Community",
+    missionStatement: "We provide quality adult education programs that empower students to achieve their personal, educational, and career goals. Through our diverse course offerings and supportive learning environment, we help students build the skills they need to succeed in today's world.",
     navigation: JSON.stringify([
       { label: "Home", path: "/" },
       { label: "Programs", path: "/programs" },
@@ -31,11 +33,13 @@ async function seedClients() {
     name: "San Mateo Adult & Career Education",
     domain: "smace.org",
     subdomain: "sanmateo",
-    logo: "/assets/smace-red-300x41-1-150x41_1760974630912.jpg",
-    primaryColor: "#cc0000", // Red from logo
-    secondaryColor: "#003366", // Blue from logo
+    logo: "/assets/smace-red-768x105_1760977640108.png",
+    primaryColor: "#cc0000",
+    secondaryColor: "#003366",
     tagline: "Building futures through education",
     description: "San Mateo Adult & Career Education provides quality adult education programs in a supportive environment.",
+    missionHeadline: "San Mateo Adult & Career Education - Your Path to Success",
+    missionStatement: "Whether you're looking to advance your career, earn your high school diploma, learn English, or pursue personal enrichment, SMACE offers programs designed to help you succeed. Our experienced instructors and supportive staff are committed to helping you achieve your goals.",
     navigation: JSON.stringify([
       { label: "Home", path: "/" },
       { label: "About Us", path: "/about" },
@@ -52,10 +56,12 @@ async function seedClients() {
     domain: "berkeleyad​ultschool.org",
     subdomain: "berkeley",
     logo: "/assets/berkeley_adult-school-250x209-1-e1760897117395-150x54_1760974659535.jpg",
-    primaryColor: "#006633", // Green from logo
-    secondaryColor: "#0066cc", // Blue from logo
+    primaryColor: "#114E90",
+    secondaryColor: "#2384CC",
     tagline: "Empowering adults through lifelong learning",
     description: "Berkeley Adult School offers comprehensive educational programs for adult learners in the Berkeley community.",
+    missionHeadline: "Berkeley Adult School - We are here to serve you!",
+    missionStatement: "Want to pursue a hobby with support of an expert teacher and new friends? Want to build your resume and increase your earning power? Want to improve your English for living and working in the US? BAS helps you achieve your goals.",
     navigation: JSON.stringify([
       { label: "Home", path: "/" },
       { label: "Learn English", path: "/english" },
@@ -70,6 +76,193 @@ async function seedClients() {
   }).returning();
 
   console.log("✓ Client sites created");
+
+  // Add featured programs for San Mateo
+  await db.insert(featuredPrograms).values([
+    {
+      siteId: sanMateoSite.id,
+      title: "Get Career Ready",
+      description: "Build job skills and prepare for career success with our career training programs.",
+      icon: "Briefcase",
+      link: "/career-ready",
+      displayOrder: 1,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Earn Your GED",
+      description: "Prepare for and pass the GED exam to earn your high school equivalency.",
+      icon: "Award",
+      link: "/ged",
+      displayOrder: 2,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Get Your High School Diploma",
+      description: "Complete your high school education and earn your diploma.",
+      icon: "GraduationCap",
+      link: "/diploma",
+      displayOrder: 3,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Be an Active Adult",
+      description: "Stay engaged with enrichment classes and community activities.",
+      icon: "Heart",
+      link: "/active-adult",
+      displayOrder: 4,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Learn English",
+      description: "Improve your English language skills for work and daily life.",
+      icon: "Globe",
+      link: "/english",
+      displayOrder: 5,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Grow Your Skills",
+      description: "Expand your knowledge and abilities with our diverse course offerings.",
+      icon: "TrendingUp",
+      link: "/programs",
+      displayOrder: 6,
+      published: true,
+    },
+  ]);
+
+  // Add featured programs for Berkeley
+  await db.insert(featuredPrograms).values([
+    {
+      siteId: berkeleySite.id,
+      title: "Learn English",
+      description: "Improve your English skills for work, school, and everyday life.",
+      icon: "Globe",
+      link: "/english",
+      displayOrder: 1,
+      published: true,
+    },
+    {
+      siteId: berkeleySite.id,
+      title: "Finish Your Diploma",
+      description: "Complete your high school education and earn your diploma.",
+      icon: "GraduationCap",
+      link: "/diploma",
+      displayOrder: 2,
+      published: true,
+    },
+    {
+      siteId: berkeleySite.id,
+      title: "Gain Work Skills",
+      description: "Build career skills and prepare for success in the workplace.",
+      icon: "Briefcase",
+      link: "/work-skills",
+      displayOrder: 3,
+      published: true,
+    },
+    {
+      siteId: berkeleySite.id,
+      title: "Enrich Your Life",
+      description: "Explore new interests and hobbies with our enrichment classes.",
+      icon: "Heart",
+      link: "/enrichment",
+      displayOrder: 4,
+      published: true,
+    },
+  ]);
+
+  // Add featured programs for Santa Clara
+  await db.insert(featuredPrograms).values([
+    {
+      siteId: santaClaraSite.id,
+      title: "ESL Programs",
+      description: "English as a Second Language classes for all levels.",
+      icon: "Globe",
+      link: "/esl",
+      displayOrder: 1,
+      published: true,
+    },
+    {
+      siteId: santaClaraSite.id,
+      title: "High School Diploma",
+      description: "Earn your high school diploma through our flexible programs.",
+      icon: "GraduationCap",
+      link: "/diploma",
+      displayOrder: 2,
+      published: true,
+    },
+    {
+      siteId: santaClaraSite.id,
+      title: "Career Training",
+      description: "Develop job skills and advance your career.",
+      icon: "Briefcase",
+      link: "/career",
+      displayOrder: 3,
+      published: true,
+    },
+    {
+      siteId: santaClaraSite.id,
+      title: "Community Programs",
+      description: "Connect with your community through our enrichment classes.",
+      icon: "Users",
+      link: "/programs",
+      displayOrder: 4,
+      published: true,
+    },
+  ]);
+
+  console.log("✓ Featured programs created");
+
+  // Add announcements
+  await db.insert(announcements).values([
+    {
+      siteId: santaClaraSite.id,
+      title: "Fall 2025 Enrollment Now Open",
+      content: "Registration for Fall 2025 classes is now open! Don't miss out on our expanded course offerings including new career training programs.",
+      link: "/enroll",
+      linkText: "Enroll Now",
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "New Career Training Programs Available",
+      content: "We're excited to announce new career training programs in healthcare, technology, and skilled trades. Classes start next month!",
+      link: "/programs",
+      linkText: "View Programs",
+      published: true,
+    },
+    {
+      siteId: berkeleySite.id,
+      title: "Extended Office Hours for Registration",
+      content: "We're offering extended office hours Monday-Thursday 8am-7pm to help with registration and enrollment questions.",
+      link: "/contact",
+      linkText: "Contact Us",
+      published: true,
+    },
+  ]);
+
+  console.log("✓ Announcements created");
+
+  // Add content section for Santa Clara
+  await db.insert(contentSections).values({
+    siteId: santaClaraSite.id,
+    title: "Schoolwide Learner Outcomes",
+    content: JSON.stringify([
+      "Students will achieve measurable growth in knowledge and skills in their area of study.",
+      "Students will be able to identify and access diverse resources, information and technology related to their area of study.",
+      "Students will apply knowledge and skills from their area of study to their professional and/or personal lives.",
+    ]),
+    image: "/assets/generated_images/Adult_education_classroom_scene_d15712e7.png",
+    imagePosition: "left",
+    displayOrder: 1,
+    published: true,
+  });
+
+  console.log("✓ Content sections created");
 
   // Add sample events for Santa Clara
   await db.insert(events).values([

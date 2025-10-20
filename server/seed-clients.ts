@@ -26,8 +26,6 @@ async function seedClients() {
       { label: "ESL", path: "/esl" },
       { label: "High School Diploma", path: "/diploma" },
       { label: "Career Training", path: "/career" },
-      { label: "Events", path: "/events" },
-      { label: "Contact", path: "/contact" },
     ]),
     active: true,
   }).returning();

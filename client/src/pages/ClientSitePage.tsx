@@ -2,10 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "wouter";
 import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/HeroSection";
+import MissionSection from "@/components/MissionSection";
+import FeaturedProgramsSection from "@/components/FeaturedProgramsSection";
 import CalendarSection from "@/components/CalendarSection";
 import SuccessStoriesSection from "@/components/SuccessStoriesSection";
+import AnnouncementsSection from "@/components/AnnouncementsSection";
+import ContentWithImageSection from "@/components/ContentWithImageSection";
 import SiteFooter from "@/components/SiteFooter";
-import type { Site, Event, SuccessStory } from "@shared/schema";
+import type { Site, Event, SuccessStory, FeaturedProgram, Announcement, ContentSection } from "@shared/schema";
 import heroImage from "@assets/generated_images/Akkedis_Digital_hero_image_9b3d48b8.png";
 
 export default function ClientSitePage() {
@@ -25,6 +29,24 @@ export default function ClientSitePage() {
   // Fetch success stories
   const { data: stories = [], isLoading: storiesLoading } = useQuery<SuccessStory[]>({
     queryKey: [`/api/sites/${site?.id}/success-stories`],
+    enabled: !!site?.id,
+  });
+
+  // Fetch featured programs
+  const { data: programs = [] } = useQuery<FeaturedProgram[]>({
+    queryKey: [`/api/sites/${site?.id}/featured-programs`],
+    enabled: !!site?.id,
+  });
+
+  // Fetch announcements
+  const { data: announcements = [] } = useQuery<Announcement[]>({
+    queryKey: [`/api/sites/${site?.id}/announcements`],
+    enabled: !!site?.id,
+  });
+
+  // Fetch content sections
+  const { data: contentSections = [] } = useQuery<ContentSection[]>({
+    queryKey: [`/api/sites/${site?.id}/content-sections`],
     enabled: !!site?.id,
   });
 
@@ -78,14 +100,25 @@ export default function ClientSitePage() {
         onCtaClick={() => console.log("View programs clicked")}
       />
 
-      <div className="py-16">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-6">About Us</h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-            {site.description || "Welcome to our adult education program!"}
-          </p>
-        </div>
-      </div>
+      {site.missionHeadline && site.missionStatement && (
+        <MissionSection
+          logo={site.logo || undefined}
+          siteName={site.name}
+          headline={site.missionHeadline}
+          statement={site.missionStatement}
+          primaryColor={site.primaryColor || undefined}
+        />
+      )}
+
+      <FeaturedProgramsSection 
+        programs={programs} 
+        primaryColor={site.primaryColor || undefined}
+      />
+
+      <AnnouncementsSection 
+        announcements={announcements} 
+        primaryColor={site.primaryColor || undefined}
+      />
 
       <CalendarSection 
         events={events.map(e => ({
@@ -100,6 +133,14 @@ export default function ClientSitePage() {
         stories={stories} 
         primaryColor={site.primaryColor || undefined} 
       />
+
+      {contentSections.map((section) => (
+        <ContentWithImageSection 
+          key={section.id}
+          section={section} 
+          primaryColor={site.primaryColor || undefined}
+        />
+      ))}
 
       <SiteFooter />
     </div>

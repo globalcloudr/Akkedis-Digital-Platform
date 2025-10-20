@@ -16,6 +16,11 @@ export const sites = pgTable("sites", {
   description: text("description"),
   missionHeadline: text("mission_headline"),
   missionStatement: text("mission_statement"),
+  phone: text("phone"),
+  facebookUrl: text("facebook_url"),
+  twitterUrl: text("twitter_url"),
+  instagramUrl: text("instagram_url"),
+  linkedinUrl: text("linkedin_url"),
   navigation: text("navigation"), // JSON string of navigation menu items
   active: boolean("active").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),

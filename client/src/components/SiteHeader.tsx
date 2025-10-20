@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Menu } from "lucide-react";
+import { Menu, Phone, Calendar, Mail, LogIn } from "lucide-react";
+import { SiFacebook, SiTwitter, SiInstagram, SiLinkedin } from "react-icons/si";
 import { useState } from "react";
 import { Link } from "wouter";
 import defaultLogo from "@assets/akkedis 2_1760969721099.png";
@@ -15,6 +16,11 @@ interface SiteHeaderProps {
   isDashboard?: boolean;
   customNavigation?: NavItem[];
   primaryColor?: string;
+  phone?: string;
+  facebookUrl?: string;
+  twitterUrl?: string;
+  instagramUrl?: string;
+  linkedinUrl?: string;
   onMenuClick?: () => void;
 }
 
@@ -24,6 +30,11 @@ export default function SiteHeader({
   isDashboard = false,
   customNavigation,
   primaryColor,
+  phone,
+  facebookUrl,
+  twitterUrl,
+  instagramUrl,
+  linkedinUrl,
   onMenuClick,
 }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -45,9 +56,101 @@ export default function SiteHeader({
       ];
 
   const navItems = customNavigation || defaultNavItems;
+  const hasTopBar = customNavigation && (phone || facebookUrl || twitterUrl || instagramUrl || linkedinUrl);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      {hasTopBar && (
+        <div className="border-b bg-muted/30">
+          <div className="container mx-auto flex h-10 items-center justify-between px-4 text-sm">
+            <div className="flex items-center gap-4">
+              {phone && (
+                <a 
+                  href={`tel:${phone}`} 
+                  className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+                  data-testid="link-phone"
+                >
+                  <Phone className="h-4 w-4" />
+                  <span className="hidden sm:inline">{phone}</span>
+                </a>
+              )}
+              <div className="flex items-center gap-3">
+                {facebookUrl && (
+                  <a 
+                    href={facebookUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-facebook"
+                  >
+                    <SiFacebook className="h-4 w-4" />
+                  </a>
+                )}
+                {twitterUrl && (
+                  <a 
+                    href={twitterUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-twitter"
+                  >
+                    <SiTwitter className="h-4 w-4" />
+                  </a>
+                )}
+                {instagramUrl && (
+                  <a 
+                    href={instagramUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-instagram"
+                  >
+                    <SiInstagram className="h-4 w-4" />
+                  </a>
+                )}
+                {linkedinUrl && (
+                  <a 
+                    href={linkedinUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-linkedin"
+                  >
+                    <SiLinkedin className="h-4 w-4" />
+                  </a>
+                )}
+              </div>
+            </div>
+            
+            <div className="hidden md:flex items-center gap-4">
+              <Link 
+                href="/calendar" 
+                className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
+                data-testid="link-calendar"
+              >
+                <Calendar className="h-4 w-4" />
+                <span>Calendar</span>
+              </Link>
+              <Link 
+                href="/contact" 
+                className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
+                data-testid="link-contact"
+              >
+                <Mail className="h-4 w-4" />
+                <span>Contact</span>
+              </Link>
+              <Link 
+                href="/login" 
+                className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
+                data-testid="link-login"
+              >
+                <LogIn className="h-4 w-4" />
+                <span>Login</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <div className="flex items-center gap-2">
           {isDashboard && onMenuClick && (

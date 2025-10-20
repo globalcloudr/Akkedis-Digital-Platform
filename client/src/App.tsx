@@ -7,6 +7,7 @@ import LandingPage from "@/pages/LandingPage";
 import DashboardPage from "@/pages/DashboardPage";
 import TemplateSelectionPage from "@/pages/TemplateSelectionPage";
 import PricingPage from "@/pages/PricingPage";
+import ClientSitePage from "@/pages/ClientSitePage";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/dashboard" component={DashboardPage} />
       <Route path="/templates" component={TemplateSelectionPage} />
       <Route path="/pricing" component={PricingPage} />
+      <Route path="/client/:subdomain" component={ClientSitePage} />
       <Route component={NotFound} />
     </Switch>
   );

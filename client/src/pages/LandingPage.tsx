@@ -9,8 +9,7 @@ import heroImage from "@assets/generated_images/Akkedis_Digital_hero_image_9b3d4
 import marketingImage from "@assets/generated_images/Digital_marketing_work_scene_e6a4fc11.png";
 import brandingImage from "@assets/generated_images/Branding_and_design_workspace_72f9aa43.png";
 import webDevImage from "@assets/generated_images/Web_development_workspace_scene_f258c7dc.png";
-import damImage from "@assets/generated_images/Digital_asset_management_interface_87fd4839.png";
-import calendarImage from "@assets/generated_images/Educational_calendar_interface_display_1319eea9.png";
+import socialMediaImage from "@assets/generated_images/Social_media_management_workspace_527737ff.png";
 import promoImage from "@assets/generated_images/Promotional_products_display_showcase_70451849.png";
 import contentMarketingImage from "@assets/generated_images/Content_marketing_materials_catalog_435c070c.png";
 import student1 from "@assets/generated_images/Student_success_portrait_one_0d18365e.png";
@@ -45,28 +44,28 @@ export default function LandingPage() {
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
             <ServiceCard
-              title="Custom Website Development"
-              description="Professional websites built specifically for adult education institutions with modern design and functionality."
+              title="Website Development & Digital Tools"
+              description="Complete website solutions with integrated event calendars, digital asset management, and course display integration with Vanco ASAP."
               image={webDevImage}
               onClick={() => console.log("Web Development clicked")}
             />
             <ServiceCard
-              title="Calendar of Events System"
-              description="Interactive event calendars to keep your community informed about classes, workshops, and special programs."
-              image={calendarImage}
-              onClick={() => console.log("Calendar clicked")}
-            />
-            <ServiceCard
-              title="Digital Asset Management"
-              description="Organize and manage your photos, videos, documents, and marketing materials in one central location."
-              image={damImage}
-              onClick={() => console.log("DAM clicked")}
-            />
-            <ServiceCard
               title="Digital Marketing Solutions"
-              description="Proven education marketing strategies to boost enrollment and engage your community effectively."
+              description="Proven education marketing strategies including SEO, online advertising, and analytics to boost enrollment and engage your community."
               image={marketingImage}
               onClick={() => console.log("Digital Marketing clicked")}
+            />
+            <ServiceCard
+              title="Social Media Management"
+              description="Professional social media content creation, post design, and scheduling to boost engagement and build your online community."
+              image={socialMediaImage}
+              onClick={() => console.log("Social Media clicked")}
+            />
+            <ServiceCard
+              title="Content Marketing Materials"
+              description="Professional class catalogs, course schedules, school brochures, and flyers that showcase your programs and engage prospective students."
+              image={contentMarketingImage}
+              onClick={() => console.log("Content Marketing clicked")}
             />
             <ServiceCard
               title="Branding & Graphic Design"
@@ -79,12 +78,6 @@ export default function LandingPage() {
               description="Custom branded merchandise, print materials, and promotional items to enhance your institution's visibility."
               image={promoImage}
               onClick={() => console.log("Promotional Products clicked")}
-            />
-            <ServiceCard
-              title="Content Marketing Materials"
-              description="Professional class catalogs, course schedules, school brochures, and flyers that showcase your programs and engage prospective students."
-              image={contentMarketingImage}
-              onClick={() => console.log("Content Marketing clicked")}
             />
           </div>
         </div>

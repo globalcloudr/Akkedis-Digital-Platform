@@ -48,14 +48,13 @@ A custom multi-tenant website platform for Akkedis Digital, a marketing agency s
 
 ### Completed Features
 - ✅ Main Akkedis Digital landing page with hero section
-- ✅ Services section showcasing all 7 services:
-  - Custom Website Development
-  - Calendar of Events System
-  - Digital Asset Management
-  - Digital Marketing Solutions
-  - Branding & Graphic Design
-  - Promotional Products
-  - Content Marketing Materials (class catalogs, brochures, flyers, course schedules)
+- ✅ Services section showcasing all 6 service categories:
+  - **Website Development & Digital Tools**: Custom websites + integrated event calendars + digital asset management + Vanco ASAP course display integration
+  - **Digital Marketing Solutions**: SEO, online advertising, analytics, enrollment strategies
+  - **Social Media Management**: Content creation, post design, scheduling, community engagement
+  - **Content Marketing Materials**: Class catalogs, brochures, flyers, course schedules
+  - **Branding & Graphic Design**: Visual identity, logo design, brand guidelines
+  - **Promotional Products**: Branded merchandise and materials
 - ✅ Pricing page with package-based tiers (Starter, Professional, Enterprise)
 - ✅ Template selection interface (prototype)
 - ✅ Dashboard interface (prototype)
@@ -94,7 +93,10 @@ Educational-themed images for prototyping:
 ### Phase 2: Advanced Features
 - Calendar of Events system with event management
 - Digital Asset Management (DAM) system
-- Registration system integration (embed codes)
+- Vanco ASAP integration (embed course/class components into client websites)
+  - Note: Clients use Vanco's ASAP software for student registration
+  - Akkedis integrates Vanco's GO Library components to display courses on client websites
+  - Documentation: https://developer.asapconnected.com/golibrary.html
 - Student success story showcase (variable quantity per client - some have a few, some have many)
 - Newsletter signup forms
 - Advanced content management

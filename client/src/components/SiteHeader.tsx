@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
 import { useState } from "react";
+import logo from "@assets/akkedis 2_1760969721099.png";
 
 interface SiteHeaderProps {
   siteName?: string;
@@ -34,9 +35,12 @@ export default function SiteHeader({
               <Menu className="h-5 w-5" />
             </Button>
           )}
-          <h1 className="text-xl font-bold text-primary" data-testid="text-site-name">
-            {siteName}
-          </h1>
+          <img 
+            src={logo} 
+            alt={siteName}
+            className="h-8"
+            data-testid="image-logo"
+          />
         </div>
 
         <nav className="hidden md:flex items-center gap-6">

@@ -13,6 +13,7 @@ import AnnouncementsManager from "@/components/admin/AnnouncementsManager";
 import MissionEditor from "@/components/admin/MissionEditor";
 import NavigationEditor from "@/components/admin/NavigationEditor";
 import FooterMenuEditor from "@/components/admin/FooterMenuEditor";
+import FooterSettingsEditor from "@/components/admin/FooterSettingsEditor";
 
 export default function AdminDashboard() {
   const { toast } = useToast();
@@ -172,7 +173,10 @@ export default function AdminDashboard() {
             </TabsContent>
 
             <TabsContent value="footer">
-              <FooterMenuEditor siteId={selectedSiteId} site={currentSite} />
+              <div className="space-y-6">
+                <FooterSettingsEditor siteId={selectedSiteId} site={currentSite} />
+                <FooterMenuEditor siteId={selectedSiteId} site={currentSite} />
+              </div>
             </TabsContent>
 
             <TabsContent value="content">

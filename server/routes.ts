@@ -485,6 +485,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.patch("/api/admin/:siteId/footer-settings", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const { email, phone, address, footerLegalText } = req.body;
+      const site = await storage.updateFooterSettings(siteId, email, phone, address, footerLegalText);
+      res.json(site);
+    } catch (error) {
+      console.error("Error updating footer settings:", error);
+      res.status(500).json({ error: "Failed to update footer settings" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

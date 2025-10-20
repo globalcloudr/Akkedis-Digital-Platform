@@ -19,6 +19,7 @@ export const sites = pgTable("sites", {
   phone: text("phone"),
   email: text("email"),
   address: text("address"),
+  footerLegalText: text("footer_legal_text"),
   facebookUrl: text("facebook_url"),
   twitterUrl: text("twitter_url"),
   instagramUrl: text("instagram_url"),

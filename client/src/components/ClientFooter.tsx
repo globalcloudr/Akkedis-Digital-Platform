@@ -58,6 +58,18 @@ export default function ClientFooter({ site }: ClientFooterProps) {
                   </a>
                 </div>
               )}
+              {site.email && (
+                <div className="flex items-start gap-2">
+                  <Phone className="h-4 w-4 mt-0.5 flex-shrink-0 text-primary opacity-0" />
+                  <a 
+                    href={`mailto:${site.email}`} 
+                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid="link-footer-email"
+                  >
+                    {site.email}
+                  </a>
+                </div>
+              )}
               {site.address && (
                 <div className="flex items-start gap-2">
                   <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0 text-primary" />
@@ -98,6 +110,15 @@ export default function ClientFooter({ site }: ClientFooterProps) {
             </div>
           </div>
         </div>
+
+        {/* Legal Text Section */}
+        {site.footerLegalText && (
+          <div className="mt-8 pt-6 border-t border-primary/10">
+            <p className="text-xs text-muted-foreground leading-relaxed whitespace-pre-line">
+              {site.footerLegalText}
+            </p>
+          </div>
+        )}
 
         {/* Bottom Bar - Copyright & Admin Link */}
         <div className="mt-8 pt-6 border-t border-primary/10">

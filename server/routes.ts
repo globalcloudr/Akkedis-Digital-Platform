@@ -22,8 +22,8 @@ const hasSiteAccess: RequestHandler = async (req, res, next) => {
       return res.status(401).json({ error: "User not found" });
     }
 
-    // Akkedis admins can access all sites
-    if (userData.role === "admin") {
+    // Akkedis admins can access all sites (accept both "admin" and "akkedis_admin")
+    if (userData.role === "admin" || userData.role === "akkedis_admin") {
       return next();
     }
 
@@ -69,8 +69,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "User not found" });
       }
 
-      // Only admins can change site assignments
-      if (currentUser.role !== "admin") {
+      // Only admins can change site assignments (accept both "admin" and "akkedis_admin")
+      if (currentUser.role !== "admin" && currentUser.role !== "akkedis_admin") {
         return res.status(403).json({ error: "Only administrators can change site assignments" });
       }
 

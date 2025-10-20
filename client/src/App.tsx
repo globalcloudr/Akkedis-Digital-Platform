@@ -22,6 +22,9 @@ function Router() {
       <Route path="/templates" component={TemplateSelectionPage} />
       <Route path="/pricing" component={PricingPage} />
       <Route path="/clients" component={ClientShowcasePage} />
+      <Route path="/santaclara" component={ClientSitePage} />
+      <Route path="/sanmateo" component={ClientSitePage} />
+      <Route path="/berkeley" component={ClientSitePage} />
       <Route path="/client/:subdomain" component={ClientSitePage} />
       <Route path="/client/:subdomain/programs">
         {() => <InnerPage pageTitle="Programs" />}

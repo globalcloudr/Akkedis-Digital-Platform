@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useParams } from "wouter";
+import { useParams, useLocation } from "wouter";
 import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/HeroSection";
 import MissionSection from "@/components/MissionSection";
@@ -13,7 +13,11 @@ import type { Site, Event, SuccessStory, FeaturedProgram, Announcement, ContentS
 import heroImage from "@assets/generated_images/Akkedis_Digital_hero_image_9b3d48b8.png";
 
 export default function ClientSitePage() {
-  const { subdomain } = useParams<{ subdomain: string }>();
+  const params = useParams<{ subdomain: string }>();
+  const [location] = useLocation();
+  
+  // Get subdomain from params or from pathname (for direct routes like /santaclara)
+  const subdomain = params.subdomain || location.replace('/', '');
 
   // Fetch site data
   const { data: site, isLoading: siteLoading } = useQuery<Site>({

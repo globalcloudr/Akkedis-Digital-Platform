@@ -46,7 +46,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (user?.siteId && !selectedSiteId) {
       setSelectedSiteId(user.siteId);
-    } else if (sites && sites.length > 0 && !selectedSiteId && user?.role === "admin") {
+    } else if (sites && sites.length > 0 && !selectedSiteId && (user?.role === "admin" || user?.role === "akkedis_admin")) {
       setSelectedSiteId(sites[0].id);
     }
   }, [user, sites, selectedSiteId]);
@@ -63,8 +63,9 @@ export default function AdminDashboard() {
     return null;
   }
 
-  // Filter sites based on user role
-  const availableSites = user.role === "admin" 
+  // Filter sites based on user role (accept both "admin" and "akkedis_admin")
+  const isAdmin = user.role === "admin" || user.role === "akkedis_admin";
+  const availableSites = isAdmin 
     ? sites 
     : sites?.filter(site => site.id === user.siteId);
 

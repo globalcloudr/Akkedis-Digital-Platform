@@ -473,6 +473,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.patch("/api/admin/:siteId/footer-menu", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const { footerMenu } = req.body;
+      const site = await storage.updateSiteFooterMenu(siteId, footerMenu);
+      res.json(site);
+    } catch (error) {
+      console.error("Error updating footer menu:", error);
+      res.status(500).json({ error: "Failed to update footer menu" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

@@ -24,6 +24,7 @@ export const sites = pgTable("sites", {
   instagramUrl: text("instagram_url"),
   linkedinUrl: text("linkedin_url"),
   navigation: text("navigation"), // JSON string of navigation menu items
+  footerMenu: text("footer_menu"), // JSON string of footer menu items
   active: boolean("active").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

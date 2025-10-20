@@ -1,22 +1,43 @@
 import { Link } from "wouter";
 import type { Site } from "@shared/schema";
-import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Phone, MapPin } from "lucide-react";
 
 interface ClientFooterProps {
   site: Site;
 }
 
 export default function ClientFooter({ site }: ClientFooterProps) {
-  const navigation = site.navigation ? JSON.parse(site.navigation) : [];
+  // Default footer menu items if not configured
+  const defaultFooterMenu = [
+    { label: "Privacy Policy", path: "/privacy" },
+    { label: "Terms and Conditions", path: "/terms" },
+    { label: "Uniform Complaint Procedures", path: "/complaints" },
+    { label: "WIOA Title I - Equal Opportunity Training Provider", path: "/wioa" },
+  ];
+
+  const footerMenu = site.footerMenu 
+    ? JSON.parse(site.footerMenu) 
+    : defaultFooterMenu;
+
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t bg-card mt-12">
+    <footer className="border-t bg-muted/30 mt-12">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid gap-8 md:grid-cols-3">
-          {/* Contact Information */}
-          <div>
-            <h3 className="mb-4 text-lg font-semibold">Contact Us</h3>
+        <div className="grid gap-8 md:grid-cols-12">
+          {/* Logo & Contact - Left Side (5 columns) */}
+          <div className="md:col-span-5">
+            {site.logo && (
+              <div className="mb-6">
+                <img 
+                  src={site.logo} 
+                  alt={`${site.name} logo`} 
+                  className="h-16 object-contain"
+                  data-testid="img-footer-logo"
+                />
+              </div>
+            )}
+            
             <div className="space-y-3 text-sm">
               {site.phone && (
                 <div className="flex items-start gap-2">
@@ -36,26 +57,14 @@ export default function ClientFooter({ site }: ClientFooterProps) {
                   <span className="text-muted-foreground">{site.address}</span>
                 </div>
               )}
-              {site.email && (
-                <div className="flex items-start gap-2">
-                  <Mail className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                  <a 
-                    href={`mailto:${site.email}`} 
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                    data-testid="link-footer-email"
-                  >
-                    {site.email}
-                  </a>
-                </div>
-              )}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="mb-4 text-lg font-semibold">Quick Links</h3>
+          {/* Footer Menu Links - Middle (5 columns) */}
+          <div className="md:col-span-5">
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider">Important Links</h3>
             <ul className="space-y-2 text-sm">
-              {navigation.slice(0, 6).map((item: { label: string; path: string }, index: number) => (
+              {footerMenu.map((item: { label: string; path: string }, index: number) => (
                 <li key={index}>
                   <Link
                     href={item.path}
@@ -69,77 +78,30 @@ export default function ClientFooter({ site }: ClientFooterProps) {
             </ul>
           </div>
 
-          {/* About & Social */}
-          <div>
-            <h3 className="mb-4 text-lg font-semibold">Connect With Us</h3>
-            {site.description && (
-              <p className="text-sm text-muted-foreground mb-4">{site.description}</p>
-            )}
-            
-            {/* Social Media Links */}
-            {(site.facebookUrl || site.twitterUrl || site.instagramUrl || site.linkedinUrl) && (
-              <div className="flex gap-3 mt-4">
-                {site.facebookUrl && (
-                  <a
-                    href={site.facebookUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                    aria-label="Facebook"
-                    data-testid="link-footer-facebook"
-                  >
-                    <Facebook className="h-5 w-5" />
-                  </a>
-                )}
-                {site.twitterUrl && (
-                  <a
-                    href={site.twitterUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                    aria-label="Twitter"
-                    data-testid="link-footer-twitter"
-                  >
-                    <Twitter className="h-5 w-5" />
-                  </a>
-                )}
-                {site.instagramUrl && (
-                  <a
-                    href={site.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                    aria-label="Instagram"
-                    data-testid="link-footer-instagram"
-                  >
-                    <Instagram className="h-5 w-5" />
-                  </a>
-                )}
-                {site.linkedinUrl && (
-                  <a
-                    href={site.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                    aria-label="LinkedIn"
-                    data-testid="link-footer-linkedin"
-                  >
-                    <Linkedin className="h-5 w-5" />
-                  </a>
-                )}
+          {/* WASC Accreditation - Right Side (2 columns) */}
+          <div className="md:col-span-2">
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider">Accredited By</h3>
+            <div className="flex flex-col gap-3">
+              <div className="bg-white p-3 rounded border text-center">
+                <div className="text-xs font-semibold text-gray-800">WASC</div>
+                <div className="text-[10px] text-gray-600 mt-1">Accredited</div>
               </div>
-            )}
+            </div>
           </div>
         </div>
 
-        {/* Copyright & Admin Link */}
-        <div className="mt-8 border-t pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {currentYear} {site.name}. All rights reserved.</p>
-          <p className="mt-2">
-            <Link href="/admin" className="hover:text-foreground transition-colors" data-testid="link-admin-login">
+        {/* Bottom Bar - Copyright & Admin Link */}
+        <div className="mt-8 pt-6 border-t">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
+            <p>&copy; {currentYear} {site.name}. All rights reserved.</p>
+            <Link 
+              href="/admin" 
+              className="hover:text-foreground transition-colors text-xs"
+              data-testid="link-admin-login"
+            >
               Admin Login
             </Link>
-          </p>
+          </div>
         </div>
       </div>
     </footer>

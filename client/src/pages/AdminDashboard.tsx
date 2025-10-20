@@ -7,11 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Site } from "@shared/schema";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Settings, FileText, Calendar, Star, GraduationCap, Megaphone, Menu as MenuIcon, LogOut } from "lucide-react";
+import { Settings, FileText, Calendar, Star, GraduationCap, Megaphone, Menu as MenuIcon, LogOut, Layers } from "lucide-react";
 import FeaturedProgramsManager from "@/components/admin/FeaturedProgramsManager";
 import AnnouncementsManager from "@/components/admin/AnnouncementsManager";
 import MissionEditor from "@/components/admin/MissionEditor";
 import NavigationEditor from "@/components/admin/NavigationEditor";
+import FooterMenuEditor from "@/components/admin/FooterMenuEditor";
 
 export default function AdminDashboard() {
   const { toast } = useToast();
@@ -123,7 +124,7 @@ export default function AdminDashboard() {
           </Card>
         ) : (
           <Tabs defaultValue="programs" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-6 gap-2">
+            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-7 gap-2">
               <TabsTrigger value="programs" data-testid="tab-programs">
                 <Star className="h-4 w-4 mr-2" />
                 <span className="hidden sm:inline">Programs</span>
@@ -139,6 +140,10 @@ export default function AdminDashboard() {
               <TabsTrigger value="navigation" data-testid="tab-navigation">
                 <MenuIcon className="h-4 w-4 mr-2" />
                 <span className="hidden sm:inline">Navigation</span>
+              </TabsTrigger>
+              <TabsTrigger value="footer" data-testid="tab-footer">
+                <Layers className="h-4 w-4 mr-2" />
+                <span className="hidden sm:inline">Footer</span>
               </TabsTrigger>
               <TabsTrigger value="content" data-testid="tab-content">
                 <FileText className="h-4 w-4 mr-2" />
@@ -164,6 +169,10 @@ export default function AdminDashboard() {
 
             <TabsContent value="navigation">
               <NavigationEditor siteId={selectedSiteId} site={currentSite} />
+            </TabsContent>
+
+            <TabsContent value="footer">
+              <FooterMenuEditor siteId={selectedSiteId} site={currentSite} />
             </TabsContent>
 
             <TabsContent value="content">

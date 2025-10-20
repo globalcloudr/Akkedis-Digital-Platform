@@ -95,10 +95,10 @@ export default function SiteHeader({
           {!isDashboard && (
             <Button
               variant="default"
-              onClick={() => console.log('Get started clicked')}
-              data-testid="button-get-started"
+              onClick={() => console.log('CTA clicked')}
+              data-testid={customNavigation ? "button-enroll-now" : "button-get-started"}
             >
-              Get Started
+              {customNavigation ? "Enroll Now" : "Get Started"}
             </Button>
           )}
           {isDashboard && (

@@ -4,7 +4,7 @@ import { sites, events, successStories, featuredPrograms, announcements, content
 async function seedClients() {
   console.log("Seeding client sites...");
 
-  // Create Santa Clara Adult Education
+  // Create or update Santa Clara Adult Education
   const [santaClaraSite] = await db.insert(sites).values({
     name: "Santa Clara Adult Education",
     domain: "santaclaraadulted.org",

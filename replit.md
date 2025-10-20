@@ -21,7 +21,8 @@ A custom multi-tenant website platform for Akkedis Digital, a marketing agency s
 - **Routing**: Wouter
 - **UI Components**: Shadcn UI + Radix UI
 - **Styling**: Tailwind CSS
-- **Authentication**: Replit Auth integration
+- **Authentication**: Replit Auth (OpenID Connect) - supports Google, GitHub, X, Apple, and email/password login
+- **Session Management**: Express-session with PostgreSQL store (connect-pg-simple)
 
 ## Multi-Tenant Architecture
 
@@ -46,6 +47,29 @@ A custom multi-tenant website platform for Akkedis Digital, a marketing agency s
 
 ## Current Implementation Status
 
+### Authentication & Authorization
+- **Provider**: Replit Auth (OpenID Connect)
+- **Login Methods**: Google, GitHub, X (Twitter), Apple, Email/Password
+- **Session Storage**: PostgreSQL-backed sessions for security and scalability
+- **User Roles**:
+  - `admin`: Akkedis Digital staff - can manage all client sites
+  - `client`: School staff - can only manage their assigned site
+- **Permission Model**:
+  - All admin routes protected by `isAuthenticated` middleware
+  - Site-specific routes protected by `hasSiteAccess` middleware
+  - Only admins can assign users to sites (prevents privilege escalation)
+
+### Self-Service Admin Dashboard (`/admin`)
+- **Secure Login**: Users authenticate via Replit Auth before accessing dashboard
+- **Site Selector**: Admin users can select which client site to manage; client users automatically see their assigned site
+- **Content Management**:
+  - **Featured Programs**: Add, edit, delete featured programs with title, description, icon, link
+  - **Announcements**: Create and manage important site announcements
+  - **Mission Statement**: Update institution mission headline and statement
+  - **Navigation Menu**: Customize site navigation menu items
+- **Tenant Isolation**: Users can only manage content for their assigned site(s)
+- **Real-time Updates**: Changes immediately reflect on client sites
+
 ### Completed Features
 - ✅ Main Akkedis Digital landing page with hero section
 - ✅ Services section showcasing all 6 service categories:
@@ -69,7 +93,17 @@ A custom multi-tenant website platform for Akkedis Digital, a marketing agency s
   - Calendar events management
   - Student success stories
   - Custom pages
-  - User authentication
+  - User authentication with role-based permissions
+  - Featured programs per site
+  - Announcements per site
+  - Content sections per site
+  - Sessions table for secure authentication
+- ✅ Self-service admin dashboard with authentication
+  - Secure Replit Auth integration (OpenID Connect)
+  - Role-based access control (admin vs client)
+  - Site-specific permissions and tenant isolation
+  - CRUD interfaces for featured programs, announcements, mission statement, navigation menu
+  - Protected API endpoints with authentication and authorization middleware
 - ✅ Three live client site prototypes:
   - **Santa Clara Adult Education** (`/client/santaclara`)
     - Official branding: Orange #ff6600 (primary), Blue #0066cc (secondary)

@@ -29,7 +29,12 @@ export default function BoldLayout({
   announcements,
   contentSections,
 }: BoldLayoutProps) {
-  const navigation = site.navigation ? JSON.parse(site.navigation) : undefined;
+  let navigation;
+  try {
+    navigation = site.navigation ? JSON.parse(site.navigation) : undefined;
+  } catch {
+    navigation = undefined;
+  }
 
   return (
     <div className="min-h-screen">

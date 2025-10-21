@@ -57,6 +57,9 @@ export default function ThemeSettingsEditor({ siteId, site }: ThemeSettingsEdito
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/sites"] });
+      if (site?.subdomain) {
+        queryClient.invalidateQueries({ queryKey: [`/api/sites/${site.subdomain}`] });
+      }
       toast({
         title: "Theme Updated",
         description: `Your site theme has been changed to ${themes.find(t => t.value === selectedTheme)?.label}.`,

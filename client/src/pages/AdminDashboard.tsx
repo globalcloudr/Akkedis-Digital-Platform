@@ -15,6 +15,7 @@ import NavigationEditor from "@/components/admin/NavigationEditor";
 import FooterMenuEditor from "@/components/admin/FooterMenuEditor";
 import FooterSettingsEditor from "@/components/admin/FooterSettingsEditor";
 import SuccessStoriesSettingsEditor from "@/components/admin/SuccessStoriesSettingsEditor";
+import ThemeSettingsEditor from "@/components/admin/ThemeSettingsEditor";
 
 export default function AdminDashboard() {
   const { toast } = useToast();
@@ -182,7 +183,10 @@ export default function AdminDashboard() {
             </TabsContent>
 
             <TabsContent value="content">
-              <SuccessStoriesSettingsEditor siteId={selectedSiteId} site={currentSite} />
+              <div className="space-y-6">
+                <ThemeSettingsEditor siteId={selectedSiteId} site={currentSite} />
+                <SuccessStoriesSettingsEditor siteId={selectedSiteId} site={currentSite} />
+              </div>
             </TabsContent>
 
             <TabsContent value="events">

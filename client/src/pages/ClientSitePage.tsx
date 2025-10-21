@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams, useLocation } from "wouter";
+import { useEffect } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/HeroSection";
 import MissionSection from "@/components/MissionSection";
@@ -74,6 +75,60 @@ export default function ClientSitePage() {
     queryKey: [`/api/sites/${site?.id}/dei-initiatives`],
     enabled: !!site?.id,
   });
+
+  // Update page title and meta tags for SEO
+  useEffect(() => {
+    if (site) {
+      // Set page title
+      document.title = `${site.name} - ${site.tagline || 'Adult Education'}`;
+      
+      // Set meta description
+      let metaDescription = document.querySelector('meta[name="description"]');
+      if (!metaDescription) {
+        metaDescription = document.createElement('meta');
+        metaDescription.setAttribute('name', 'description');
+        document.head.appendChild(metaDescription);
+      }
+      const descriptionContent = site.description || 
+        `${site.name} offers diverse adult education programs including ESL, high school diploma, career training, and enrichment classes. ${site.tagline || ''}`;
+      metaDescription.setAttribute('content', descriptionContent);
+      
+      // Set Open Graph tags for social media sharing
+      const ogTags = [
+        { property: 'og:title', content: site.name },
+        { property: 'og:description', content: descriptionContent },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: site.name },
+      ];
+      
+      ogTags.forEach(({ property, content }) => {
+        let tag = document.querySelector(`meta[property="${property}"]`);
+        if (!tag) {
+          tag = document.createElement('meta');
+          tag.setAttribute('property', property);
+          document.head.appendChild(tag);
+        }
+        tag.setAttribute('content', content);
+      });
+      
+      // Set Twitter Card tags
+      const twitterTags = [
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: site.name },
+        { name: 'twitter:description', content: descriptionContent },
+      ];
+      
+      twitterTags.forEach(({ name, content }) => {
+        let tag = document.querySelector(`meta[name="${name}"]`);
+        if (!tag) {
+          tag = document.createElement('meta');
+          tag.setAttribute('name', name);
+          document.head.appendChild(tag);
+        }
+        tag.setAttribute('content', content);
+      });
+    }
+  }, [site]);
 
   if (siteLoading) {
     return (

@@ -5,12 +5,6 @@ import { db } from "./db";
 import { sites, events, successStories, featuredPrograms, announcements, contentSections, insertFeaturedProgramSchema, insertAnnouncementSchema, insertContentSectionSchema, insertEventSchema, insertSuccessStorySchema } from "@shared/schema";
 import { eq, and, desc, asc } from "drizzle-orm";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { z } from "zod";
-
-// Theme validation schema
-const themeSchema = z.object({
-  theme: z.enum(["classic", "modern", "minimal", "bold"]),
-});
 
 // Middleware to check if user has access to a specific site
 const hasSiteAccess: RequestHandler = async (req, res, next) => {
@@ -512,22 +506,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error updating success stories background:", error);
       res.status(500).json({ error: "Failed to update success stories background" });
-    }
-  });
-
-  app.patch("/api/admin/:siteId/theme", isAuthenticated, hasSiteAccess, async (req, res) => {
-    try {
-      const { siteId } = req.params;
-      const validated = themeSchema.parse(req.body);
-      
-      const site = await storage.updateSiteTheme(siteId, validated.theme);
-      res.json(site);
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        return res.status(400).json({ error: "Invalid theme. Must be one of: classic, modern, minimal, bold" });
-      }
-      console.error("Error updating site theme:", error);
-      res.status(500).json({ error: "Failed to update site theme" });
     }
   });
 

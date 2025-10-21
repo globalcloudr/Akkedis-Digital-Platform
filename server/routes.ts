@@ -509,6 +509,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.patch("/api/admin/:siteId/theme", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const { theme } = req.body;
+      
+      const validThemes = ["classic", "modern", "minimal", "bold"];
+      if (!validThemes.includes(theme)) {
+        return res.status(400).json({ error: "Invalid theme. Must be one of: classic, modern, minimal, bold" });
+      }
+      
+      const site = await storage.updateSiteTheme(siteId, theme);
+      res.json(site);
+    } catch (error) {
+      console.error("Error updating site theme:", error);
+      res.status(500).json({ error: "Failed to update site theme" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

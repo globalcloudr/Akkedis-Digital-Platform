@@ -8,8 +8,11 @@ import CalendarSection from "@/components/CalendarSection";
 import SuccessStoriesSection from "@/components/SuccessStoriesSection";
 import AnnouncementsSection from "@/components/AnnouncementsSection";
 import ContentWithImageSection from "@/components/ContentWithImageSection";
+import QuickLinksSection from "@/components/QuickLinksSection";
+import ResourcesSection from "@/components/ResourcesSection";
+import DeiSection from "@/components/DeiSection";
 import ClientFooter from "@/components/ClientFooter";
-import type { Site, Event, SuccessStory, FeaturedProgram, Announcement, ContentSection } from "@shared/schema";
+import type { Site, Event, SuccessStory, FeaturedProgram, Announcement, ContentSection, QuickLink, Resource, DeiInitiative } from "@shared/schema";
 import heroImage from "@assets/generated_images/Akkedis_Digital_hero_image_9b3d48b8.png";
 
 export default function ClientSitePage() {
@@ -51,6 +54,24 @@ export default function ClientSitePage() {
   // Fetch content sections
   const { data: contentSections = [] } = useQuery<ContentSection[]>({
     queryKey: [`/api/sites/${site?.id}/content-sections`],
+    enabled: !!site?.id,
+  });
+
+  // Fetch quick links
+  const { data: quickLinks = [] } = useQuery<QuickLink[]>({
+    queryKey: [`/api/sites/${site?.id}/quick-links`],
+    enabled: !!site?.id,
+  });
+
+  // Fetch resources
+  const { data: resources = [] } = useQuery<Resource[]>({
+    queryKey: [`/api/sites/${site?.id}/resources`],
+    enabled: !!site?.id,
+  });
+
+  // Fetch DEI initiatives
+  const { data: deiInitiatives = [] } = useQuery<DeiInitiative[]>({
+    queryKey: [`/api/sites/${site?.id}/dei-initiatives`],
     enabled: !!site?.id,
   });
 
@@ -125,8 +146,18 @@ export default function ClientSitePage() {
         primaryColor={site.primaryColor || undefined}
       />
 
+      <QuickLinksSection 
+        links={quickLinks} 
+        primaryColor={site.primaryColor || undefined}
+      />
+
       <AnnouncementsSection 
         announcements={announcements} 
+        primaryColor={site.primaryColor || undefined}
+      />
+
+      <ResourcesSection 
+        resources={resources} 
         primaryColor={site.primaryColor || undefined}
       />
 
@@ -152,6 +183,11 @@ export default function ClientSitePage() {
           primaryColor={site.primaryColor || undefined}
         />
       ))}
+
+      <DeiSection 
+        initiatives={deiInitiatives} 
+        primaryColor={site.primaryColor || undefined}
+      />
 
       <ClientFooter site={site} />
     </div>

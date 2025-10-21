@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { sites, events, successStories, featuredPrograms, announcements, contentSections } from "@shared/schema";
+import { sites, events, successStories, featuredPrograms, announcements, contentSections, quickLinks, resources, deiInitiatives } from "@shared/schema";
 
 async function seedClients() {
   console.log("Seeding client sites...");
@@ -336,6 +336,203 @@ async function seedClients() {
   ]);
 
   console.log("✓ Sample success stories created");
+
+  // Add Quick Links for San Mateo (Modern Educational Best Practices)
+  await db.insert(quickLinks).values([
+    {
+      siteId: sanMateoSite.id,
+      title: "Apply Now",
+      description: "Start your enrollment process and join our community",
+      link: "/apply",
+      icon: "FileText",
+      displayOrder: 1,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Class Schedule",
+      description: "Browse our current and upcoming class offerings",
+      link: "/schedule",
+      icon: "Calendar",
+      displayOrder: 2,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Financial Aid",
+      description: "Learn about scholarships and financial assistance",
+      link: "/financial-aid",
+      icon: "DollarSign",
+      displayOrder: 3,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Contact Us",
+      description: "Get in touch with our staff and advisors",
+      link: "/contact",
+      icon: "MessageCircle",
+      displayOrder: 4,
+      published: true,
+    },
+  ]);
+
+  console.log("✓ Quick links created");
+
+  // Add Resources for San Mateo (Mental Health, Support, Academic, Career)
+  await db.insert(resources).values([
+    {
+      siteId: sanMateoSite.id,
+      title: "Mental Health Counseling",
+      description: "Free, confidential counseling services for all students. Our licensed counselors are here to support your mental health and wellbeing.",
+      category: "mental-health",
+      phone: "(650) 558-2150",
+      email: "counseling@smuhsd.org",
+      icon: "Heart",
+      displayOrder: 1,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Crisis Support",
+      description: "24/7 crisis support hotline for students in need of immediate assistance.",
+      category: "mental-health",
+      phone: "988",
+      link: "https://988lifeline.org",
+      icon: "Phone",
+      displayOrder: 2,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Academic Advising",
+      description: "Get guidance on course selection, academic planning, and transfer pathways to help you reach your educational goals.",
+      category: "academic",
+      email: "advising@smuhsd.org",
+      link: "/advising",
+      icon: "BookOpen",
+      displayOrder: 1,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Tutoring Center",
+      description: "Free tutoring services in math, English, and other subjects. Drop-in and appointment-based sessions available.",
+      category: "academic",
+      link: "/tutoring",
+      icon: "Users",
+      displayOrder: 2,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Library & Learning Commons",
+      description: "Access computers, study spaces, books, and online resources to support your learning.",
+      category: "academic",
+      link: "/library",
+      icon: "Library",
+      displayOrder: 3,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Career Counseling",
+      description: "Explore career options, build your resume, and prepare for job interviews with our career counselors.",
+      category: "career",
+      phone: "(650) 558-2170",
+      email: "career@smuhsd.org",
+      icon: "Briefcase",
+      displayOrder: 1,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Job Placement Services",
+      description: "Connect with local employers and access job listings tailored to adult education graduates.",
+      category: "career",
+      link: "/job-placement",
+      icon: "Building",
+      displayOrder: 2,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Student Support Services",
+      description: "Get help with registration, financial aid, disability services, and other student needs.",
+      category: "student-support",
+      phone: "(650) 558-2100",
+      email: "SMACE_info@smuhsd.org",
+      icon: "HelpCircle",
+      displayOrder: 1,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Food & Housing Assistance",
+      description: "Access to food pantry, housing resources, and emergency assistance for students in need.",
+      category: "student-support",
+      link: "/student-assistance",
+      icon: "Home",
+      displayOrder: 2,
+      published: true,
+    },
+  ]);
+
+  console.log("✓ Resources created");
+
+  // Add DEI Initiatives for San Mateo
+  await db.insert(deiInitiatives).values([
+    {
+      siteId: sanMateoSite.id,
+      title: "Multilingual Support Services",
+      description: "We provide support in Spanish, Mandarin, Tagalog, and other languages to ensure all students can access our programs and services. Our multilingual staff and interpreters are available to assist with enrollment, advising, and classroom support.",
+      link: "/multilingual-services",
+      displayOrder: 1,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Inclusive Learning Environments",
+      description: "We are committed to creating classrooms and programs that celebrate diversity and foster belonging. Our faculty receive ongoing training in culturally responsive teaching and inclusive pedagogy to support all learners.",
+      link: "/inclusive-learning",
+      displayOrder: 2,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Accessibility Services",
+      description: "We provide accommodations and support for students with disabilities, ensuring equal access to all programs and facilities. This includes assistive technology, alternative format materials, and classroom accommodations.",
+      link: "/accessibility",
+      displayOrder: 3,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Community Partnerships",
+      description: "We partner with local organizations serving diverse communities to ensure our programs meet the needs of all San Mateo County residents. These partnerships help us reach underserved populations and provide culturally relevant programming.",
+      link: "/partnerships",
+      displayOrder: 4,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Cultural Celebrations",
+      description: "Throughout the year, we host events celebrating the diverse cultures represented in our student body, including heritage months, cultural festivals, and student showcase events that honor different traditions and backgrounds.",
+      link: "/events",
+      displayOrder: 5,
+      published: true,
+    },
+    {
+      siteId: sanMateoSite.id,
+      title: "Equity in Enrollment",
+      description: "We actively work to eliminate barriers to enrollment and success, offering flexible scheduling, online options, and support services that accommodate diverse needs including working adults, parents, and students with transportation challenges.",
+      link: "/enrollment",
+      displayOrder: 6,
+      published: true,
+    },
+  ]);
+
+  console.log("✓ DEI initiatives created");
   console.log("Seeding complete!");
 }
 

@@ -8,9 +8,6 @@ import {
   contentSections,
   events,
   successStories,
-  quickLinks,
-  resources,
-  deiInitiatives,
   type Site,
   type FeaturedProgram,
   type InsertFeaturedProgram,
@@ -22,12 +19,6 @@ import {
   type InsertEvent,
   type SuccessStory,
   type InsertSuccessStory,
-  type QuickLink,
-  type InsertQuickLink,
-  type Resource,
-  type InsertResource,
-  type DeiInitiative,
-  type InsertDeiInitiative,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and } from "drizzle-orm";
@@ -77,15 +68,6 @@ export interface IStorage {
   updateSiteFooterMenu(siteId: string, footerMenu: string): Promise<Site | undefined>;
   updateFooterSettings(siteId: string, email: string, phone: string, address: string, footerLegalText: string): Promise<Site | undefined>;
   updateSuccessStoriesBackground(siteId: string, imageUrl: string): Promise<Site | undefined>;
-  
-  // Quick Links operations
-  getQuickLinks(siteId: string): Promise<QuickLink[]>;
-  
-  // Resources operations
-  getResources(siteId: string): Promise<Resource[]>;
-  
-  // DEI Initiatives operations
-  getDeiInitiatives(siteId: string): Promise<DeiInitiative[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -284,21 +266,6 @@ export class DatabaseStorage implements IStorage {
       .where(eq(sites.id, siteId))
       .returning();
     return updated;
-  }
-  
-  // Quick Links operations
-  async getQuickLinks(siteId: string): Promise<QuickLink[]> {
-    return await db.select().from(quickLinks).where(eq(quickLinks.siteId, siteId));
-  }
-  
-  // Resources operations
-  async getResources(siteId: string): Promise<Resource[]> {
-    return await db.select().from(resources).where(eq(resources.siteId, siteId));
-  }
-  
-  // DEI Initiatives operations
-  async getDeiInitiatives(siteId: string): Promise<DeiInitiative[]> {
-    return await db.select().from(deiInitiatives).where(eq(deiInitiatives.siteId, siteId));
   }
 }
 

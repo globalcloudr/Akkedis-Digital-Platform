@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams, useLocation } from "wouter";
-import { useEffect } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/HeroSection";
 import MissionSection from "@/components/MissionSection";
@@ -9,11 +8,8 @@ import CalendarSection from "@/components/CalendarSection";
 import SuccessStoriesSection from "@/components/SuccessStoriesSection";
 import AnnouncementsSection from "@/components/AnnouncementsSection";
 import ContentWithImageSection from "@/components/ContentWithImageSection";
-import QuickLinksSection from "@/components/QuickLinksSection";
-import ResourcesSection from "@/components/ResourcesSection";
-import DeiSection from "@/components/DeiSection";
 import ClientFooter from "@/components/ClientFooter";
-import type { Site, Event, SuccessStory, FeaturedProgram, Announcement, ContentSection, QuickLink, Resource, DeiInitiative } from "@shared/schema";
+import type { Site, Event, SuccessStory, FeaturedProgram, Announcement, ContentSection } from "@shared/schema";
 import heroImage from "@assets/generated_images/Akkedis_Digital_hero_image_9b3d48b8.png";
 
 export default function ClientSitePage() {
@@ -57,78 +53,6 @@ export default function ClientSitePage() {
     queryKey: [`/api/sites/${site?.id}/content-sections`],
     enabled: !!site?.id,
   });
-
-  // Fetch quick links
-  const { data: quickLinks = [] } = useQuery<QuickLink[]>({
-    queryKey: [`/api/sites/${site?.id}/quick-links`],
-    enabled: !!site?.id,
-  });
-
-  // Fetch resources
-  const { data: resources = [] } = useQuery<Resource[]>({
-    queryKey: [`/api/sites/${site?.id}/resources`],
-    enabled: !!site?.id,
-  });
-
-  // Fetch DEI initiatives
-  const { data: deiInitiatives = [] } = useQuery<DeiInitiative[]>({
-    queryKey: [`/api/sites/${site?.id}/dei-initiatives`],
-    enabled: !!site?.id,
-  });
-
-  // Update page title and meta tags for SEO
-  useEffect(() => {
-    if (site) {
-      // Set page title
-      document.title = `${site.name} - ${site.tagline || 'Adult Education'}`;
-      
-      // Set meta description
-      let metaDescription = document.querySelector('meta[name="description"]');
-      if (!metaDescription) {
-        metaDescription = document.createElement('meta');
-        metaDescription.setAttribute('name', 'description');
-        document.head.appendChild(metaDescription);
-      }
-      const descriptionContent = site.description || 
-        `${site.name} offers diverse adult education programs including ESL, high school diploma, career training, and enrichment classes. ${site.tagline || ''}`;
-      metaDescription.setAttribute('content', descriptionContent);
-      
-      // Set Open Graph tags for social media sharing
-      const ogTags = [
-        { property: 'og:title', content: site.name },
-        { property: 'og:description', content: descriptionContent },
-        { property: 'og:type', content: 'website' },
-        { property: 'og:site_name', content: site.name },
-      ];
-      
-      ogTags.forEach(({ property, content }) => {
-        let tag = document.querySelector(`meta[property="${property}"]`);
-        if (!tag) {
-          tag = document.createElement('meta');
-          tag.setAttribute('property', property);
-          document.head.appendChild(tag);
-        }
-        tag.setAttribute('content', content);
-      });
-      
-      // Set Twitter Card tags
-      const twitterTags = [
-        { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: site.name },
-        { name: 'twitter:description', content: descriptionContent },
-      ];
-      
-      twitterTags.forEach(({ name, content }) => {
-        let tag = document.querySelector(`meta[name="${name}"]`);
-        if (!tag) {
-          tag = document.createElement('meta');
-          tag.setAttribute('name', name);
-          document.head.appendChild(tag);
-        }
-        tag.setAttribute('content', content);
-      });
-    }
-  }, [site]);
 
   if (siteLoading) {
     return (
@@ -201,18 +125,8 @@ export default function ClientSitePage() {
         primaryColor={site.primaryColor || undefined}
       />
 
-      <QuickLinksSection 
-        links={quickLinks} 
-        primaryColor={site.primaryColor || undefined}
-      />
-
       <AnnouncementsSection 
         announcements={announcements} 
-        primaryColor={site.primaryColor || undefined}
-      />
-
-      <ResourcesSection 
-        resources={resources} 
         primaryColor={site.primaryColor || undefined}
       />
 
@@ -238,11 +152,6 @@ export default function ClientSitePage() {
           primaryColor={site.primaryColor || undefined}
         />
       ))}
-
-      <DeiSection 
-        initiatives={deiInitiatives} 
-        primaryColor={site.primaryColor || undefined}
-      />
 
       <ClientFooter site={site} />
     </div>

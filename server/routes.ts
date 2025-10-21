@@ -216,42 +216,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get quick links for a site
-  app.get("/api/sites/:id/quick-links", async (req, res) => {
-    try {
-      const { id } = req.params;
-      const links = await storage.getQuickLinks(id);
-      res.json(links);
-    } catch (error) {
-      console.error("Error fetching quick links:", error);
-      res.status(500).json({ error: "Failed to fetch quick links" });
-    }
-  });
-
-  // Get resources for a site
-  app.get("/api/sites/:id/resources", async (req, res) => {
-    try {
-      const { id } = req.params;
-      const siteResources = await storage.getResources(id);
-      res.json(siteResources);
-    } catch (error) {
-      console.error("Error fetching resources:", error);
-      res.status(500).json({ error: "Failed to fetch resources" });
-    }
-  });
-
-  // Get DEI initiatives for a site
-  app.get("/api/sites/:id/dei-initiatives", async (req, res) => {
-    try {
-      const { id } = req.params;
-      const initiatives = await storage.getDeiInitiatives(id);
-      res.json(initiatives);
-    } catch (error) {
-      console.error("Error fetching DEI initiatives:", error);
-      res.status(500).json({ error: "Failed to fetch DEI initiatives" });
-    }
-  });
-
   // ====== PROTECTED ADMIN ENDPOINTS ======
 
   // Featured Programs Management

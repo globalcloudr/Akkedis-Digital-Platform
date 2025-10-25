@@ -97,6 +97,7 @@ export default function ClientSitePage() {
         twitterUrl={site.twitterUrl || undefined}
         instagramUrl={site.instagramUrl || undefined}
         linkedinUrl={site.linkedinUrl || undefined}
+        enrollmentUrl={site.enrollmentUrl || undefined}
         subdomain={subdomain}
         isDashboard={false} 
       />

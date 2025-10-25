@@ -22,6 +22,7 @@ interface SiteHeaderProps {
   instagramUrl?: string;
   linkedinUrl?: string;
   subdomain?: string;
+  enrollmentUrl?: string;
   onMenuClick?: () => void;
 }
 
@@ -37,6 +38,7 @@ export default function SiteHeader({
   instagramUrl,
   linkedinUrl,
   subdomain,
+  enrollmentUrl,
   onMenuClick,
 }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -206,10 +208,10 @@ export default function SiteHeader({
         </nav>
 
         <div className="flex items-center gap-2">
-          {!isDashboard && (
+          {!isDashboard && enrollmentUrl && (
             <Button
               variant="default"
-              onClick={() => console.log('CTA clicked')}
+              onClick={() => window.location.href = enrollmentUrl}
               style={primaryColor ? {
                 backgroundColor: primaryColor,
                 borderColor: primaryColor,

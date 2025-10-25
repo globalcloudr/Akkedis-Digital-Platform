@@ -521,6 +521,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.patch("/api/admin/:siteId/enrollment-url", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const { enrollmentUrl } = req.body;
+      const site = await storage.updateEnrollmentUrl(siteId, enrollmentUrl);
+      res.json(site);
+    } catch (error) {
+      console.error("Error updating enrollment URL:", error);
+      res.status(500).json({ error: "Failed to update enrollment URL" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

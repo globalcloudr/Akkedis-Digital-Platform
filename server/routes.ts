@@ -525,6 +525,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const { siteId } = req.params;
       const { enrollmentUrl } = req.body;
+      
+      // Validate enrollment URL (allow empty string or valid URL)
+      if (enrollmentUrl && typeof enrollmentUrl === 'string' && enrollmentUrl.trim() !== '') {
+        try {
+          new URL(enrollmentUrl);
+        } catch {
+          return res.status(400).json({ error: "Invalid URL format" });
+        }
+      }
+      
       const site = await storage.updateEnrollmentUrl(siteId, enrollmentUrl);
       res.json(site);
     } catch (error) {

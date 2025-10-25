@@ -61,7 +61,11 @@ export default function AdminDashboard() {
   }
 
   if (!isAuthenticated || !user) {
-    return null;
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-lg text-muted-foreground" data-testid="text-redirecting">Redirecting to login...</p>
+      </div>
+    );
   }
 
   // Filter sites based on user role (accept both "admin" and "akkedis_admin")

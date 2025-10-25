@@ -69,6 +69,7 @@ export interface IStorage {
   updateFooterSettings(siteId: string, email: string, phone: string, address: string, footerLegalText: string): Promise<Site | undefined>;
   updateSuccessStoriesBackground(siteId: string, imageUrl: string): Promise<Site | undefined>;
   updateHeroImage(siteId: string, imageUrl: string): Promise<Site | undefined>;
+  updateEnrollmentUrl(siteId: string, enrollmentUrl: string): Promise<Site | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -293,6 +294,15 @@ export class DatabaseStorage implements IStorage {
     const [updated] = await db
       .update(sites)
       .set({ heroImage: imageUrl })
+      .where(eq(sites.id, siteId))
+      .returning();
+    return updated;
+  }
+
+  async updateEnrollmentUrl(siteId: string, enrollmentUrl: string): Promise<Site | undefined> {
+    const [updated] = await db
+      .update(sites)
+      .set({ enrollmentUrl })
       .where(eq(sites.id, siteId))
       .returning();
     return updated;

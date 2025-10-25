@@ -17,6 +17,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={LandingPage} />
+      <Route path="/akkedis" component={LandingPage} />
       <Route path="/dashboard" component={DashboardPage} />
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/templates" component={TemplateSelectionPage} />

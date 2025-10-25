@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import type { Site } from "@shared/schema";
-import { Phone, MapPin } from "lucide-react";
+import { Phone, MapPin, Mail } from "lucide-react";
 import wascLogo from "@assets/wacs-logo-1_1760985462483.png";
 
 interface ClientFooterProps {
@@ -60,7 +60,7 @@ export default function ClientFooter({ site }: ClientFooterProps) {
               )}
               {site.email && (
                 <div className="flex items-start gap-2">
-                  <Phone className="h-4 w-4 mt-0.5 flex-shrink-0 text-primary opacity-0" />
+                  <Mail className="h-4 w-4 mt-0.5 flex-shrink-0 text-primary" />
                   <a 
                     href={`mailto:${site.email}`} 
                     className="text-muted-foreground hover:text-foreground transition-colors"

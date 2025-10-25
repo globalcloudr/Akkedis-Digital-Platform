@@ -10,7 +10,7 @@ import AnnouncementsSection from "@/components/AnnouncementsSection";
 import ContentWithImageSection from "@/components/ContentWithImageSection";
 import ClientFooter from "@/components/ClientFooter";
 import type { Site, Event, SuccessStory, FeaturedProgram, Announcement, ContentSection } from "@shared/schema";
-import heroImage from "@assets/generated_images/Akkedis_Digital_hero_image_9b3d48b8.png";
+import defaultHeroImage from "@assets/generated_images/Akkedis_Digital_hero_image_9b3d48b8.png";
 
 export default function ClientSitePage() {
   const params = useParams<{ subdomain: string }>();
@@ -105,7 +105,7 @@ export default function ClientSitePage() {
         title={site.name}
         subtitle={site.tagline || "Empowering adults through education"}
         ctaText="View Programs"
-        backgroundImage={heroImage}
+        backgroundImage={site.heroImage || defaultHeroImage}
         primaryColor={site.primaryColor || undefined}
         onCtaClick={() => console.log("View programs clicked")}
       />

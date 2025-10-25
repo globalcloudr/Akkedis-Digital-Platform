@@ -509,6 +509,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.patch("/api/admin/:siteId/hero-image", isAuthenticated, hasSiteAccess, async (req, res) => {
+    try {
+      const { siteId } = req.params;
+      const { imageUrl } = req.body;
+      const site = await storage.updateHeroImage(siteId, imageUrl);
+      res.json(site);
+    } catch (error) {
+      console.error("Error updating hero image:", error);
+      res.status(500).json({ error: "Failed to update hero image" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;

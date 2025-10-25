@@ -10,6 +10,7 @@ export const sites = pgTable("sites", {
   domain: text("domain").notNull().unique(),
   subdomain: text("subdomain").notNull().unique(),
   logo: text("logo"),
+  heroImage: text("hero_image"),
   primaryColor: text("primary_color").default("#ff6b00"),
   secondaryColor: text("secondary_color"),
   tagline: text("tagline"),

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Site } from "@shared/schema";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Settings, FileText, Calendar, Star, GraduationCap, Megaphone, Menu as MenuIcon, LogOut, Layers } from "lucide-react";
+import { Settings, FileText, Calendar, Star, GraduationCap, Megaphone, Menu as MenuIcon, LogOut, Layers, Image } from "lucide-react";
 import FeaturedProgramsManager from "@/components/admin/FeaturedProgramsManager";
 import AnnouncementsManager from "@/components/admin/AnnouncementsManager";
 import MissionEditor from "@/components/admin/MissionEditor";
@@ -15,6 +15,7 @@ import NavigationEditor from "@/components/admin/NavigationEditor";
 import FooterMenuEditor from "@/components/admin/FooterMenuEditor";
 import FooterSettingsEditor from "@/components/admin/FooterSettingsEditor";
 import SuccessStoriesSettingsEditor from "@/components/admin/SuccessStoriesSettingsEditor";
+import HeroImageEditor from "@/components/admin/HeroImageEditor";
 
 export default function AdminDashboard() {
   const { toast } = useToast();
@@ -127,7 +128,7 @@ export default function AdminDashboard() {
           </Card>
         ) : (
           <Tabs defaultValue="programs" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-7 gap-2">
+            <TabsList className="grid w-full grid-cols-2 lg:grid-cols-8 gap-2">
               <TabsTrigger value="programs" data-testid="tab-programs">
                 <Star className="h-4 w-4 mr-2" />
                 <span className="hidden sm:inline">Programs</span>
@@ -147,6 +148,10 @@ export default function AdminDashboard() {
               <TabsTrigger value="footer" data-testid="tab-footer">
                 <Layers className="h-4 w-4 mr-2" />
                 <span className="hidden sm:inline">Footer</span>
+              </TabsTrigger>
+              <TabsTrigger value="hero" data-testid="tab-hero">
+                <Image className="h-4 w-4 mr-2" />
+                <span className="hidden sm:inline">Hero Image</span>
               </TabsTrigger>
               <TabsTrigger value="content" data-testid="tab-content">
                 <FileText className="h-4 w-4 mr-2" />
@@ -179,6 +184,10 @@ export default function AdminDashboard() {
                 <FooterSettingsEditor siteId={selectedSiteId} site={currentSite} />
                 <FooterMenuEditor siteId={selectedSiteId} site={currentSite} />
               </div>
+            </TabsContent>
+
+            <TabsContent value="hero">
+              <HeroImageEditor siteId={selectedSiteId} site={currentSite} />
             </TabsContent>
 
             <TabsContent value="content">

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Site } from "@shared/schema";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Settings, FileText, Calendar, Star, GraduationCap, Megaphone, Menu as MenuIcon, LogOut, Layers, Image } from "lucide-react";
+import { Settings, FileText, Calendar, Star, GraduationCap, Megaphone, Menu as MenuIcon, LogOut, Layers, Image, ExternalLink } from "lucide-react";
 import FeaturedProgramsManager from "@/components/admin/FeaturedProgramsManager";
 import AnnouncementsManager from "@/components/admin/AnnouncementsManager";
 import MissionEditor from "@/components/admin/MissionEditor";
@@ -103,6 +103,17 @@ export default function AdminDashboard() {
               <p className="text-muted-foreground" data-testid="text-site-name">
                 {currentSite?.name}
               </p>
+            )}
+            {currentSite && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => window.open(`/${currentSite.subdomain}`, '_blank')}
+                data-testid="button-visit-site"
+              >
+                <ExternalLink className="h-4 w-4 mr-2" />
+                Visit Site
+              </Button>
             )}
           </div>
           <div className="flex items-center gap-4">
